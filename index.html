@@ -349,18 +349,24 @@
         }
 
         .sobre-resumo-collapse {
-            max-height: 0;
+            display: grid;
+            grid-template-rows: 0fr;
             opacity: 0;
             overflow: hidden;
             margin-top: 0;
             transition:
-                max-height 480ms var(--ease-standard),
+                grid-template-rows 480ms var(--ease-standard),
                 opacity 240ms var(--ease-standard),
                 margin-top 320ms var(--ease-standard);
         }
 
+        .sobre-resumo-collapse > div {
+            min-height: 0;
+            overflow: hidden;
+        }
+
         .sobre-resumo-collapse.is-open {
-            max-height: 32rem;
+            grid-template-rows: 1fr;
             opacity: 1;
             margin-top: 1.25rem;
         }
@@ -712,7 +718,18 @@
         #curriculo-tabs .tab-button:hover { background: rgba(167, 168, 248, .09); color: #F6F9DC; }
         #curriculo-tabs .tab-button.active { background: #30345f; color: #F6F9DC; box-shadow: 0 4px 14px rgba(2, 4, 20, .15); }
         #curriculo-tabs .tab-content > h3 { margin-bottom: 1.5rem; color: #A7A8F8; font-size: .78rem; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; }
-        #experiencia .experience-list { display: grid; gap: 1rem; }
+        #experiencia .experience-list { max-height: min(72vh, 54rem); overflow-y: auto; display: grid; gap: 1rem; padding-right: .6rem; overscroll-behavior: contain; scrollbar-color: rgba(167, 168, 248, .58) rgba(167, 168, 248, .08); scrollbar-width: thin; }
+        #experiencia .experience-list::-webkit-scrollbar { width: .55rem; }
+        #experiencia .experience-list::-webkit-scrollbar-track { border-radius: 999px; background: rgba(167, 168, 248, .08); }
+        #experiencia .experience-list::-webkit-scrollbar-thumb { border: 2px solid transparent; border-radius: 999px; background: rgba(167, 168, 248, .58); background-clip: padding-box; }
+        #certificacoes > .space-y-6,
+        #ferramentas > .tools-grid { max-height: min(72vh, 54rem); overflow-y: auto; padding-right: .6rem; overscroll-behavior: contain; scrollbar-color: rgba(167, 168, 248, .58) rgba(167, 168, 248, .08); scrollbar-width: thin; }
+        #certificacoes > .space-y-6::-webkit-scrollbar,
+        #ferramentas > .tools-grid::-webkit-scrollbar { width: .55rem; }
+        #certificacoes > .space-y-6::-webkit-scrollbar-track,
+        #ferramentas > .tools-grid::-webkit-scrollbar-track { border-radius: 999px; background: rgba(167, 168, 248, .08); }
+        #certificacoes > .space-y-6::-webkit-scrollbar-thumb,
+        #ferramentas > .tools-grid::-webkit-scrollbar-thumb { border: 2px solid transparent; border-radius: 999px; background: rgba(167, 168, 248, .58); background-clip: padding-box; }
         #experiencia .experience-entry {
             padding: clamp(1.35rem, 2.5vw, 2rem);
             border-radius: 1rem;
@@ -725,7 +742,8 @@
         #experiencia .experience-entry ul,
         #educacao .card-hover ul { line-height: 1.65; }
         #educacao .card-hover,
-        #certificacoes .card-hover {
+        #certificacoes .card-hover,
+        #ferramentas .tool-category {
             padding: clamp(1.35rem, 2.5vw, 2rem);
             border: 0;
             border-radius: 1rem;
@@ -733,8 +751,73 @@
             box-shadow: none;
         }
         #educacao .card-hover:hover,
-        #certificacoes .card-hover:hover { transform: none; border-color: transparent; box-shadow: none; }
+        #certificacoes .card-hover:hover,
+        #ferramentas .tool-category:hover { transform: none; border-color: transparent; box-shadow: none; }
+        #educacao .education-card { display: flex; min-width: 0; height: 100%; flex-direction: column; gap: 1rem; }
+        #educacao .education-card-header { display: flex; min-height: 6rem; align-items: center; gap: 1rem; }
+        #educacao .education-card-icon { display: grid; width: 3rem; height: 3rem; flex: 0 0 3rem; place-items: center; border-radius: 50%; background: rgba(167, 168, 248, .12); color: #A7A8F8; }
+        #educacao .education-card-heading { min-width: 0; }
+        #educacao .education-card-title { margin: 0; color: #F6F9DC; font-size: 1.0625rem; font-weight: 700; line-height: 1.4; overflow-wrap: anywhere; }
+        #educacao .education-card-level { margin: .35rem 0 0; color: #A7A8F8; font-size: .9rem; line-height: 1.5; }
+        #educacao .education-card-meta { min-height: 3rem; margin: 0; color: #FFFFFF; font-size: .92rem; line-height: 1.6; }
+        #educacao .education-card-description { margin: 0; color: rgba(246, 249, 220, .82); font-size: .94rem; line-height: 1.7; }
+        #educacao .education-card-action { margin-top: auto; padding-top: .25rem; }
+        #educacao .education-card-action button { max-width: 100%; white-space: normal; text-align: left; }
+        #ferramentas .tool-category { display: flex; min-width: 0; min-height: 12rem; flex-direction: column; }
+        #ferramentas .tool-category h4 { display: flex; align-items: center; gap: 1rem; margin: 0; color: #F6F9DC; font-size: 1.0625rem; font-weight: 700; line-height: 1.4; }
+        #ferramentas .tool-category h4 i { display: grid; width: 3rem; height: 3rem; flex: 0 0 3rem; place-items: center; border-radius: 50%; background: rgba(167, 168, 248, .12); color: #A7A8F8; font-size: 1.5rem; }
+        #ferramentas .tool-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr));
+            align-content: start;
+            gap: .65rem;
+            margin: 1.2rem 0 0;
+            padding: 0;
+            list-style: none;
+        }
+        #ferramentas .tool-list li {
+            display: flex;
+            min-width: 0;
+            min-height: 3.4rem;
+            align-items: center;
+            gap: .7rem;
+            padding: .65rem .7rem;
+            border: 1px solid rgba(167, 168, 248, .1);
+            border-radius: .75rem;
+            background: rgba(167, 168, 248, .045);
+        }
+        #ferramentas .tool-logo {
+            display: grid;
+            width: 2.25rem;
+            height: 2.25rem;
+            flex: 0 0 2.25rem;
+            place-items: center;
+            border-radius: .6rem;
+            background: #F4F6FC;
+        }
+        #ferramentas .tool-logo img { display: block; width: 1.5rem; height: 1.5rem; object-fit: contain; }
+        #ferramentas .tool-name { min-width: 0; color: rgba(246, 249, 220, .92); font-size: .87rem; font-weight: 500; line-height: 1.45; overflow-wrap: break-word; }
+        @media (max-width: 767px) {
+            #ferramentas .tool-category { min-height: 0; }
+        }
+        @media (max-width: 767px) {
+            #educacao .education-card { gap: .85rem; }
+            #educacao .education-card-header { min-height: 0; align-items: flex-start; }
+            #educacao .education-card-meta { min-height: 0; }
+            #educacao .education-card-action button { width: 100%; justify-content: center; text-align: center; }
+        }
         #certificacoes img { cursor: zoom-in; }
+        #diploma-dialog { width: min(94vw, 1080px); max-width: none; max-height: 92dvh; overflow: auto; padding: 0; border: 1px solid rgba(167, 168, 248, .35); border-radius: 1rem; background: #0D0F2B; color: #F6F9DC; box-shadow: 0 24px 80px rgba(0, 0, 0, .5); }
+        #diploma-dialog::backdrop { background: rgba(2, 4, 20, .88); backdrop-filter: blur(4px); }
+        .diploma-dialog-shell { padding: clamp(1.25rem, 4vw, 2.25rem); }
+        .diploma-dialog-head { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-bottom: 1rem; }
+        .diploma-dialog-content { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(16rem, .8fr); gap: clamp(1rem, 3vw, 2rem); align-items: center; }
+        .diploma-dialog-content img { display: block; width: 100%; max-height: 70dvh; border-radius: .6rem; background: #f3ead0; object-fit: contain; }
+        .diploma-dialog-content h3 { margin: 0 0 .65rem; color: #A7A8F8; font-size: 1.15rem; font-weight: 700; }
+        .diploma-dialog-content p, .diploma-dialog-content li { color: rgba(246, 249, 220, .86); line-height: 1.65; }
+        .diploma-dialog-content ul { margin: .9rem 0; padding-left: 1.2rem; list-style: disc; }
+        #diploma-dialog-close { flex: none; padding: .45rem .8rem; border: 1px solid rgba(167, 168, 248, .45); border-radius: .5rem; background: #1f234b; color: #F6F9DC; }
+        @media (max-width: 720px) { .diploma-dialog-content { grid-template-columns: minmax(0, 1fr); } .diploma-dialog-content img { max-height: 48dvh; } }
         #certificate-image-dialog {
             width: min(96vw, 1100px);
             max-width: none;
@@ -779,8 +862,8 @@
             #certificacoes .card-hover > .flex > div:last-child { width: 70%; flex: 0 0 70%; }
         }
         @media (max-width: 480px) {
-            #curriculo-tabs .profile-tablist { width: 100%; }
-            #curriculo-tabs .tab-button { flex: 1; padding-inline: .45rem; font-size: .82rem; }
+            #curriculo-tabs .profile-tablist { display: grid; width: 100%; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+            #curriculo-tabs .tab-button { padding-inline: .45rem; font-size: .82rem; }
         }
 
         .project-filters { max-width: 70rem; margin: 2.25rem auto 3rem; }
@@ -1059,21 +1142,29 @@
                     <div class="sobre-resumo-visual" aria-hidden="true"></div>
                     <div class="sobre-resumo-content">
                         <p class="text-lg leading-relaxed text-[#F6F9DC]/88">
-                            Sou um profissional em constante evolução, movido pela transformação digital.
+                            Sou um profissional que coloca a mão na massa, apaixonado por tecnologia, negócios e resolução de problemas.
                         </p>
                         <p class="mt-5 text-lg leading-relaxed text-[#F6F9DC]/82">
-                            Iniciei minha trajetória como auxiliar de operações, onde aprendi o valor do trabalho. À medida que fui adquirindo e aplicando conhecimentos, construí uma carreira sólida, impulsionada também pela minha aptidão para a tecnologia.<span id="sobre-resumo-ellipsis" class="text-[#F6F9DC]/68"> ...</span>
+                            Meu propósito é compreender desafios empresariais e desenvolver soluções que contribuam para a melhoria de processos, o aumento da produtividade e da receita, a redução de custos e uma tomada de decisão mais eficiente.<span id="sobre-resumo-ellipsis" class="text-[#F6F9DC]/68"> ...</span>
                         </p>
-                        <div id="sobre-resumo-completo" class="sobre-resumo-collapse space-y-5">
-                            <p class="text-lg leading-relaxed text-[#F6F9DC]/82">
-                                Ao longo dos anos, especializei-me no desenvolvimento de soluções no universo dos dados. Atuo com engenharia e arquitetura de dados, modelagem, integração, construção de pipelines e processos de ELT, além da criação e do aprimoramento de dashboards, automações e aplicações voltadas à performance e à escala.
-                            </p>
-                            <p class="text-lg leading-relaxed text-[#F6F9DC]/82">
-                                Tenho domínio de ferramentas e linguagens de programação e amplio essas competências com o uso da inteligência artificial. Por ser autodidata, exploro, testo e aprofundo cada recurso até transformá-lo em uma extensão da minha própria capacidade, adaptando arquiteturas e soluções conforme a necessidade.
-                            </p>
-                            <p class="text-lg leading-relaxed text-[#F6F9DC]/82">
-                                Quero continuar aprendendo e me manter constante por meio do estudo, da prática e da busca por formas de gerar mais impacto. Meu objetivo é crescer com propósito e contribuir para a construção de soluções cada vez mais eficientes.
-                            </p>
+                        <div id="sobre-resumo-completo" class="sobre-resumo-collapse">
+                            <div class="space-y-5">
+                                <p class="text-lg leading-relaxed text-[#F6F9DC]/82">
+                                    Ao longo da minha trajetória, adquiri experiência em diferentes áreas, como operações, logística, processos comerciais e administrativos. A atuação nesses segmentos, somada ao desenvolvimento de projetos de Engenharia e Análise de Dados, Business Intelligence, automação e desenvolvimento de sistemas, proporcionou-me uma visão integrada dos negócios e de suas necessidades.
+                                </p>
+                                <p class="text-lg leading-relaxed text-[#F6F9DC]/82">
+                                    Reconheço o potencial transformador da Inteligência Artificial e sua importância no cenário empresarial atual. Por isso, busco aprofundar continuamente meus conhecimentos e ampliar minha capacidade de desenvolver soluções tecnicamente consistentes, inovadoras e alinhadas aos objetivos das organizações.
+                                </p>
+                                <p class="text-lg leading-relaxed text-[#F6F9DC]/82">
+                                    Acredito que a tecnologia não deve ser um fim em si mesma, mas um instrumento para resolver problemas reais, transformar processos e gerar resultados concretos.
+                                </p>
+                                <p class="text-lg leading-relaxed text-[#F6F9DC]/82">
+                                    Meu objetivo é consolidar-me como especialista e referência técnica na resolução de problemas empresariais, unindo conhecimento de negócios, pensamento analítico, metodologias de gestão e melhoria contínua às competências tecnológicas.
+                                </p>
+                                <p class="text-lg leading-relaxed text-[#F6F9DC]/82">
+                                    Busco oportunidades e parcerias que me permitam aplicar e aprofundar esses conhecimentos, colaborar com equipes e participar de projetos que gerem valor para as organizações.
+                                </p>
+                            </div>
                         </div>
                         <button id="sobre-resumo-toggle" type="button" class="ui-pill mt-6 inline-flex items-center gap-2 px-5 py-2.5 font-medium" aria-expanded="false" aria-controls="sobre-resumo-completo">
                             <span>Ler mais</span>
@@ -1088,15 +1179,15 @@
                 <div class="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-8">
                     <div>
                         <h3>Especialidade</h3>
-                        <p>Engenharia de Dados, Análise de Dados, Business Intelligence e Inteligência Artificial</p>
+                        <p>Inteligência artificial, engenharia de dados, desenvolvimento de sistemas, Business Intelligence e automação.</p>
                     </div>
                     <div>
                         <h3>Stack principal</h3>
-                        <p>SQL, Python, Power BI, BigQuery, Microsoft Fabric, Apps Script, APIs, Git e Codex</p>
+                        <p>SQL, Python, JavaScript, HTML e CSS. ChatGPT, Codex e ferramentas dos ecossistemas Microsoft e Google.</p>
                     </div>
                     <div>
                         <h3>Diferencial profissional</h3>
-                        <p>Visão estratégica, qualidade de processos, melhoria contínua e adaptação ao contexto</p>
+                        <p>Visão estratégica de negócios, experiência em qualidade e melhoria contínua de processos e capacidade de adaptação.</p>
                     </div>
                 </div>
             </div>
@@ -1111,7 +1202,7 @@
                 <div class="text-center mb-10">
                     <h2 class="text-3xl md:text-4xl font-bold text-[#A7A8F8]">Perfil Profissional</h2>
                     <p class="section-lead text-lg md:text-xl max-w-3xl mx-auto mt-4">
-                        Uma visão organizada das minhas experiências, formações e certificações.
+                        Uma visão organizada das minhas experiências, formações, certificações e ferramentas.
                     </p>
                 </div>
                 <div class="profile-tablist mb-8 flex gap-1" role="tablist" aria-label="Informações do perfil profissional">
@@ -1124,6 +1215,9 @@
                     <button id="tab-certificacoes" class="tab-button px-6 py-3 font-medium text-[#A7A8F8]/70 hover:text-[#A7A8F8]" role="tab" data-tab="certificacoes" aria-selected="false" aria-controls="certificacoes" tabindex="-1">
                         Certificados
                     </button>
+                    <button id="tab-ferramentas" class="tab-button px-6 py-3 font-medium text-[#A7A8F8]/70 hover:text-[#A7A8F8]" role="tab" data-tab="ferramentas" aria-selected="false" aria-controls="ferramentas" tabindex="-1">
+                        Ferramentas
+                    </button>
                 </div>
                 
                 <!-- Conteúdo das abas -->
@@ -1132,75 +1226,140 @@
                     
                     <div class="experience-list">
                         <article class="experience-entry">
-                                <h4 class="text-xl font-bold mb-2"><i class="fas fa-briefcase experience-role-icon" aria-hidden="true"></i>Fundador</h4>
-                                <p class="experience-meta">PEEXL BI, Dados e Automação | mar. de 2019 – atual | atuação autônoma, remota</p>
-                                <ul class="list-disc pl-5 text-[#F6F9DC]/80 space-y-2">
-                                    <li>Iniciei a atuação com treinamentos práticos de Excel e Power BI, individuais e em grupo; depois ampliei o trabalho para dados, BI, automação e soluções sob medida.</li>
-                                    <li>Analiso processos e fontes, realizo diagnósticos, defino a abordagem técnica e desenvolvo modelos, integrações, pipelines, relatórios e automações; acompanho a sustentação das soluções.</li>
-                                    <li>Implantei painéis para áreas comercial, financeira, saúde, manutenção e logística; desenvolvi um sistema personalizado e atuei em projetos de migração e recuperação de relatórios.</li>
-                                </ul>
+                            <h4 class="text-xl font-bold mb-2"><i class="fas fa-briefcase experience-role-icon" aria-hidden="true"></i>Fundador</h4>
+                            <p class="experience-meta">PEEXL | Soluções em Tecnologia · mar. de 2019 – atual · Brasil · remoto · autônomo</p>
+                            <ul class="list-disc pl-5 text-[#F6F9DC]/80 space-y-2">
+                                <li>Iniciei com treinamentos de Excel e Power BI e ampliei a atuação para projetos de dados, BI e tecnologia sob medida.</li>
+                                <li>Desenvolvo sistemas e aplicativos personalizados, integrações e automações com inteligência artificial e acompanho a sustentação dos projetos implantados.</li>
+                                <li>Analiso processos e ferramentas, realizo diagnósticos e defino a abordagem técnica. Entre os projetos realizados estão painéis para áreas comercial, financeira, saúde, manutenção e logística, um sistema personalizado e trabalhos de migração e recuperação de relatórios.</li>
+                            </ul>
                         </article>
 
                         <article class="experience-entry">
-                                <h4 class="text-xl font-bold mb-2"><i class="fas fa-briefcase experience-role-icon" aria-hidden="true"></i>Trajetória em diferentes empresas</h4>
-                                <p class="experience-meta">11 anos de experiência | Negócios, processos e tecnologia | ago. de 2015 – set. de 2026 | Brasil</p>
-                                <p class="text-[#F6F9DC]/80 mb-3">Tecer Terminais, APM Terminals, Tomé Equipamentos e Transportes, Aeris Energy, Up Value Solutions, Grupo Cosampa, Camed Microcrédito e Cysy Fertilizantes.</p>
-                                <ul class="list-disc pl-5 text-[#F6F9DC]/80 space-y-2">
-                                    <li>Evoluí de funções de conferência e apoio administrativo para posições de assistente e analista em logística, operações comerciais e dados.</li>
-                                    <li>Trabalhei com controle e melhoria de processos, indicadores e análises, Business Intelligence, integração de fontes e automações para apoiar decisões operacionais e comerciais.</li>
-                                </ul>
+                            <h4 class="text-xl font-bold mb-2"><i class="fas fa-briefcase experience-role-icon" aria-hidden="true"></i>Analista Comercial</h4>
+                            <p class="experience-meta">Cysy Fertilizantes · fev. de 2026 – out. de 2026 · Criciúma, SC · híbrido · tempo integral</p>
+                            <ul class="list-disc pl-5 text-[#F6F9DC]/80 space-y-2">
+                                <li>Atuei na operação comercial com foco em indicadores e processos, incluindo atendimento, gestão de pedidos, conferência de comissões e pós-venda.</li>
+                                <li>Desenvolvi sistemas e controles comerciais, integrações e automações para apoiar decisões e a melhoria dos processos.</li>
+                            </ul>
+                        </article>
+
+                        <article class="experience-entry">
+                            <h4 class="text-xl font-bold mb-2"><i class="fas fa-briefcase experience-role-icon" aria-hidden="true"></i>Analista de Operações</h4>
+                            <p class="experience-meta">Camed Microcrédito · ago. de 2025 – dez. de 2025 · Fortaleza, CE · presencial · tempo integral</p>
+                            <ul class="list-disc pl-5 text-[#F6F9DC]/80 space-y-2">
+                                <li>Monitorei a performance do programa Crediamigo por meio de análises operacionais e financeiras orientadas a dados.</li>
+                                <li>Participei da implementação de soluções tecnológicas, integração de sistemas e suporte às equipes comerciais.</li>
+                            </ul>
+                        </article>
+
+                        <article class="experience-entry">
+                            <h4 class="text-xl font-bold mb-2"><i class="fas fa-briefcase experience-role-icon" aria-hidden="true"></i>Analista de Logística e Dados (Temporário)</h4>
+                            <p class="experience-meta">Grupo Cosampa · jun. de 2025 – ago. de 2025 · Fortaleza, CE · presencial · tempo integral</p>
+                            <ul class="list-disc pl-5 text-[#F6F9DC]/80 space-y-2">
+                                <li>Analisei indicadores logísticos e controlei ativos, elaborando relatórios de disponibilidade e rastreabilidade de equipamentos.</li>
+                                <li>Apoiei a gestão operacional e a tomada de decisão com dados estruturados e análises direcionadas.</li>
+                            </ul>
+                        </article>
+
+                        <article class="experience-entry">
+                            <h4 class="text-xl font-bold mb-2"><i class="fas fa-briefcase experience-role-icon" aria-hidden="true"></i>Analista de Dados</h4>
+                            <p class="experience-meta">UpValue · set. de 2024 – mai. de 2025 · Fortaleza, CE · híbrido · tempo integral</p>
+                            <ul class="list-disc pl-5 text-[#F6F9DC]/80 space-y-2">
+                                <li>Coletei, tratei e analisei dados para produzir informações úteis às decisões do negócio.</li>
+                                <li>Desenvolvi dashboards, automações e pipelines de dados, integrando diferentes fontes e aprimorando processos analíticos.</li>
+                            </ul>
+                        </article>
+
+                        <article class="experience-entry">
+                            <h4 class="text-xl font-bold mb-2"><i class="fas fa-briefcase experience-role-icon" aria-hidden="true"></i>Analista de Logística</h4>
+                            <p class="experience-meta">Aeris Energy · fev. de 2023 – set. de 2024 · Caucaia, CE · presencial · tempo integral</p>
+                            <ul class="list-disc pl-5 text-[#F6F9DC]/80 space-y-2">
+                                <li>Desenvolvi e acompanhei indicadores de desempenho logístico e iniciativas de melhoria contínua.</li>
+                                <li>Atuei como auditor interno e participei de projetos com metodologias Lean e Kaizen e do planejamento e controle de materiais segundo processos e normas ISO.</li>
+                            </ul>
+                        </article>
+
+                        <article class="experience-entry">
+                            <h4 class="text-xl font-bold mb-2"><i class="fas fa-briefcase experience-role-icon" aria-hidden="true"></i>Assistente Administrativo</h4>
+                            <p class="experience-meta">Aeris Energy · abr. de 2022 – set. de 2023 · Caucaia, CE · presencial · tempo integral</p>
+                            <ul class="list-disc pl-5 text-[#F6F9DC]/80 space-y-2">
+                                <li>Desenvolvi dashboards e controles operacionais para acompanhar e melhorar fluxos de trabalho.</li>
+                                <li>Apoiei as operações logísticas de pás eólicas, incluindo armazenagem, movimentação e expedição.</li>
+                            </ul>
+                        </article>
+
+                        <article class="experience-entry">
+                            <h4 class="text-xl font-bold mb-2"><i class="fas fa-briefcase experience-role-icon" aria-hidden="true"></i>Auxiliar Administrativo</h4>
+                            <p class="experience-meta">Tomé Equipamentos e Transportes · set. de 2017 – mai. de 2019 · Caucaia, CE · presencial · tempo integral</p>
+                            <ul class="list-disc pl-5 text-[#F6F9DC]/80 space-y-2">
+                                <li>Atuei em atividades administrativas e operacionais, com foco em controles e melhoria de processos.</li>
+                                <li>Participei da implementação de controles logísticos para apoiar a eficiência da operação.</li>
+                            </ul>
+                        </article>
+
+                        <article class="experience-entry">
+                            <h4 class="text-xl font-bold mb-2"><i class="fas fa-briefcase experience-role-icon" aria-hidden="true"></i>Conferente</h4>
+                            <p class="experience-meta">APM Terminals · dez. de 2016 – jul. de 2017 · São Gonçalo do Amarante, CE · presencial · tempo integral</p>
+                            <ul class="list-disc pl-5 text-[#F6F9DC]/80 space-y-2">
+                                <li>Atuei no recebimento, armazenagem, conferência, separação e movimentação de cargas.</li>
+                                <li>Mantive sistemas e documentos atualizados para apoiar o controle e a rastreabilidade das operações.</li>
+                            </ul>
+                        </article>
+
+                        <article class="experience-entry">
+                            <h4 class="text-xl font-bold mb-2"><i class="fas fa-briefcase experience-role-icon" aria-hidden="true"></i>Conferente</h4>
+                            <p class="experience-meta">Tecer Terminais · ago. de 2015 – dez. de 2016 · São Gonçalo do Amarante, CE · presencial · tempo integral</p>
+                            <ul class="list-disc pl-5 text-[#F6F9DC]/80 space-y-2">
+                                <li>Atuei no recebimento, armazenagem, conferência, separação e amarração de cargas.</li>
+                                <li>Atualizei documentos e sistemas com informações das operações realizadas.</li>
+                            </ul>
                         </article>
                     </div>
                 </div>
                 
                 <div id="educacao" class="tab-content hidden" role="tabpanel" aria-labelledby="tab-educacao" tabindex="0">
                     <h3 class="text-2xl font-bold text-[#A7A8F8] mb-6">Formação Acadêmica</h3>
-                    
-                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-                        <!-- Formação 1 -->
-                        <div class="bg-[#080A21] p-6 rounded-lg border border-[#A7A8F8]/20 card-hover">
-                            <div class="flex items-center mb-4">
-                                <div class="w-12 h-12 rounded-full bg-[#A7A8F8]/10 flex items-center justify-center mr-4">
-                                    <i class="fas fa-graduation-cap text-2xl text-[#A7A8F8]"></i>
-                                </div>
-                                <div>
-                                    <h4 class="text-[17px] font-bold">Análise e Desenvolvimento de Sistemas</h4>
-                                    <p class="text-[#A7A8F8]">Graduação Superior | Tecnólogo</p>
+                    <div class="education-grid grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                        <article class="education-card bg-[#080A21] p-6 rounded-lg border border-[#A7A8F8]/20 card-hover">
+                            <div class="education-card-header">
+                                <div class="education-card-icon"><i class="fas fa-graduation-cap text-2xl" aria-hidden="true"></i></div>
+                                <div class="education-card-heading">
+                                    <h4 class="education-card-title">Análise e Desenvolvimento de Sistemas</h4>
+                                    <p class="education-card-level">Curso Superior de Tecnologia (CST)</p>
                                 </div>
                             </div>
-                            <p class="text-[#FFFFFF] mb-3">
-                                Estácio | Em andamento | set. de 2026 – dez. de 2027 (previsão)
-                            </p>
-                                <ul class="list-disc pl-5 text-[#F6F9DC]/80 space-y-2">
-                                    <li>Desenvolvimento e manutenção de sistemas, com foco em lógica de programação, estruturas de dados e performance.</li>
-                                    <li>Domínio de bancos de dados, análise de requisitos, arquitetura de software e metodologias ágeis.</li>
-                                    <li>Uso de tecnologias atuais, boas práticas e aplicação de segurança da informação.</li>
-                                </ul>
-                        </div>
-                        
-                        <!-- Formação 2 -->
-                        <div class="bg-[#080A21] p-6 rounded-lg border border-[#A7A8F8]/20 card-hover">
-                            <div class="flex items-center mb-4">
-                                <div class="w-12 h-12 rounded-full bg-[#A7A8F8]/10 flex items-center justify-center mr-4">
-                                    <i class="fas fa-graduation-cap text-2xl text-[#A7A8F8]"></i>
-                                </div>
-                                <div>
-                                    <h4 class="text-[17px] font-bold">Engenharia de Dados e Inteligência Artificial</h4>
-                                    <p class="text-[#A7A8F8]">Especialização lato sensu</p>
+                            <p class="education-card-meta">Estácio | Em andamento | set. de 2026 – dez. de 2027 (previsão)</p>
+                            <p class="education-card-description">Graduação em Análise e Desenvolvimento de Sistemas em andamento. A formação abrange programação, banco de dados, desenvolvimento web, engenharia de software, redes e segurança da informação. Atualmente, aprofundo meus estudos em Python, computação em nuvem e sistemas operacionais, com interesse especial em engenharia de dados e no desenvolvimento de soluções para negócios.</p>
+                        </article>
+
+                        <article class="education-card bg-[#080A21] p-6 rounded-lg border border-[#A7A8F8]/20 card-hover">
+                            <div class="education-card-header">
+                                <div class="education-card-icon"><i class="fas fa-graduation-cap text-2xl" aria-hidden="true"></i></div>
+                                <div class="education-card-heading">
+                                    <h4 class="education-card-title">Engenharia de Dados e Inteligência Artificial</h4>
+                                    <p class="education-card-level">Pós-graduação lato sensu · Especialização</p>
                                 </div>
                             </div>
-                            <p class="text-[#FFFFFF] mb-3">
-                                Estácio | Em andamento | jul. de 2026 – jul. de 2027
-                            </p>
-                                <ul class="list-disc pl-5 text-[#F6F9DC]/80 space-y-2">
-                                    <li>Estudos em engenharia de dados, integração, processamento e arquitetura de soluções.</li>
-                                    <li>As competências estudadas não representam conclusão do curso.</li>
-                                    <li>Aplicação prática dos conhecimentos conforme experiência e projetos apresentados.</li>
-                                </ul>
-                        </div>
+                            <p class="education-card-meta">Estácio | Em andamento | jul. de 2026 – jul. de 2027</p>
+                            <p class="education-card-description">Pós-graduação em Engenharia de Dados e Inteligência Artificial em andamento. Estudo fundamentos de engenharia de dados, pipelines e processamento de dados, programação para dados, infraestrutura em nuvem e fundamentos de IA e machine learning. A grade também contempla machine learning aplicado, deep learning e IA generativa, MLOps, governança e qualidade de dados e IA responsável.</p>
+                        </article>
+
+                        <article class="education-card bg-[#080A21] p-6 rounded-lg border border-[#A7A8F8]/20 card-hover">
+                            <div class="education-card-header">
+                                <div class="education-card-icon"><i class="fas fa-graduation-cap text-2xl" aria-hidden="true"></i></div>
+                                <div class="education-card-heading">
+                                    <h4 class="education-card-title">Gestão Portuária</h4>
+                                    <p class="education-card-level">Curso Superior de Tecnologia (CST) · Tecnólogo</p>
+                                </div>
+                            </div>
+                            <p class="education-card-meta">Centro Universitário Ateneu | Concluído | jul. de 2012 – dez. de 2017</p>
+                            <p class="education-card-description">Formação voltada à gestão de operações portuárias e logísticas, com conhecimentos relacionados à movimentação e armazenagem de cargas, gestão de processos, planejamento e cadeia de suprimentos. Essa base se conecta à minha experiência em operações e logística e à atuação atual com dados, indicadores e tecnologia aplicada aos negócios.</p>
+                            <div class="education-card-action"><button id="open-diploma-dialog" type="button" class="ui-pill inline-flex items-center justify-center gap-2 px-5 py-3 font-medium" aria-haspopup="dialog" aria-controls="diploma-dialog">Ver diploma e detalhes <i class="fas fa-image" aria-hidden="true"></i></button></div>
+                        </article>
                     </div>
                 </div>
-                
+
                 <div id="certificacoes" class="tab-content hidden" role="tabpanel" aria-labelledby="tab-certificacoes" tabindex="0">
                     <h3 class="text-2xl font-bold text-[#A7A8F8] mb-6">Certificados e Reconhecimentos</h3>
                     
@@ -1302,6 +1461,55 @@
                         </div>
                     </div>
                 </div>
+                <div id="ferramentas" class="tab-content hidden" role="tabpanel" aria-labelledby="tab-ferramentas" tabindex="0">
+                    <h3 class="text-2xl font-bold text-[#A7A8F8] mb-6">Ferramentas</h3>
+                    <div class="tools-grid grid grid-cols-1 md:grid-cols-2 gap-6" tabindex="0" role="region" aria-label="Ferramentas por categoria">
+                        <article class="tool-category bg-[#080A21] p-6 rounded-lg border border-[#A7A8F8]/20 card-hover">
+                            <h4><i class="fas fa-chart-bar" aria-hidden="true"></i>Dados e BI</h4>
+                            <ul class="tool-list">
+                                <li><span class="tool-logo" aria-hidden="true"><img src="imagens/ferramentas/sql-server.svg" alt="" width="24" height="24" loading="lazy" decoding="async"></span><span class="tool-name">Microsoft SQL Server</span></li>
+                                <li><span class="tool-logo" aria-hidden="true"><img src="imagens/ferramentas/python.svg" alt="" width="24" height="24" loading="lazy" decoding="async"></span><span class="tool-name">Python</span></li>
+                                <li><span class="tool-logo" aria-hidden="true"><img src="imagens/ferramentas/bigquery.svg" alt="" width="24" height="24" loading="lazy" decoding="async"></span><span class="tool-name">Google BigQuery</span></li>
+                                <li><span class="tool-logo" aria-hidden="true"><img src="imagens/ferramentas/fabric.svg" alt="" width="24" height="24" loading="lazy" decoding="async"></span><span class="tool-name">Microsoft Fabric</span></li>
+                                <li><span class="tool-logo" aria-hidden="true"><img src="imagens/ferramentas/power-bi.svg" alt="" width="24" height="24" loading="lazy" decoding="async"></span><span class="tool-name">Microsoft Power BI</span></li>
+                                <li><span class="tool-logo" aria-hidden="true"><img src="imagens/ferramentas/power-query.svg" alt="" width="24" height="24" loading="lazy" decoding="async"></span><span class="tool-name">Microsoft Power Query</span></li>
+                                <li><span class="tool-logo" aria-hidden="true"><img src="imagens/ferramentas/power-bi.svg" alt="" width="24" height="24" loading="lazy" decoding="async"></span><span class="tool-name">Power BI Service</span></li>
+                                <li><span class="tool-logo" aria-hidden="true"><img src="imagens/ferramentas/dax.svg" alt="" width="24" height="24" loading="lazy" decoding="async"></span><span class="tool-name">DAX</span></li>
+                                <li><span class="tool-logo" aria-hidden="true"><img src="imagens/ferramentas/excel.svg" alt="" width="24" height="24" loading="lazy" decoding="async"></span><span class="tool-name">Microsoft Excel</span></li>
+                            </ul>
+                        </article>
+                        <article class="tool-category bg-[#080A21] p-6 rounded-lg border border-[#A7A8F8]/20 card-hover">
+                            <h4><i class="fas fa-code" aria-hidden="true"></i>Desenvolvimento</h4>
+                            <ul class="tool-list">
+                                <li><span class="tool-logo" aria-hidden="true"><img src="imagens/ferramentas/apps-script.svg" alt="" width="24" height="24" loading="lazy" decoding="async"></span><span class="tool-name">Google Apps Script</span></li>
+                                <li><span class="tool-logo" aria-hidden="true"><img src="imagens/ferramentas/powerapps.svg" alt="" width="24" height="24" loading="lazy" decoding="async"></span><span class="tool-name">Microsoft PowerApps</span></li>
+                                <li><span class="tool-logo" aria-hidden="true"><img src="imagens/ferramentas/html.svg" alt="" width="24" height="24" loading="lazy" decoding="async"></span><span class="tool-name">HTML</span></li>
+                                <li><span class="tool-logo" aria-hidden="true"><img src="imagens/ferramentas/css.svg" alt="" width="24" height="24" loading="lazy" decoding="async"></span><span class="tool-name">CSS</span></li>
+                                <li><span class="tool-logo" aria-hidden="true"><img src="imagens/ferramentas/javascript.svg" alt="" width="24" height="24" loading="lazy" decoding="async"></span><span class="tool-name">JavaScript</span></li>
+                                <li><span class="tool-logo" aria-hidden="true"><img src="imagens/ferramentas/git.svg" alt="" width="24" height="24" loading="lazy" decoding="async"></span><span class="tool-name">Git</span></li>
+                                <li><span class="tool-logo" aria-hidden="true"><img src="imagens/ferramentas/github.svg" alt="" width="24" height="24" loading="lazy" decoding="async"></span><span class="tool-name">GitHub</span></li>
+                            </ul>
+                        </article>
+                        <article class="tool-category bg-[#080A21] p-6 rounded-lg border border-[#A7A8F8]/20 card-hover">
+                            <h4><i class="fas fa-cloud" aria-hidden="true"></i>Plataformas e produtividade</h4>
+                            <ul class="tool-list">
+                                <li><span class="tool-logo" aria-hidden="true"><img src="imagens/ferramentas/sharepoint.svg" alt="" width="24" height="24" loading="lazy" decoding="async"></span><span class="tool-name">Microsoft SharePoint</span></li>
+                                <li><span class="tool-logo" aria-hidden="true"><img src="imagens/ferramentas/drive.svg" alt="" width="24" height="24" loading="lazy" decoding="async"></span><span class="tool-name">Google Drive</span></li>
+                                <li><span class="tool-logo" aria-hidden="true"><img src="imagens/ferramentas/workspace.svg" alt="" width="24" height="24" loading="lazy" decoding="async"></span><span class="tool-name">Google Workspace</span></li>
+                                <li><span class="tool-logo" aria-hidden="true"><img src="imagens/ferramentas/sheets.svg" alt="" width="24" height="24" loading="lazy" decoding="async"></span><span class="tool-name">Planilhas Google</span></li>
+                                <li><span class="tool-logo" aria-hidden="true"><img src="imagens/ferramentas/visio.svg" alt="" width="24" height="24" loading="lazy" decoding="async"></span><span class="tool-name">Microsoft Visio</span></li>
+                            </ul>
+                        </article>
+                        <article class="tool-category bg-[#080A21] p-6 rounded-lg border border-[#A7A8F8]/20 card-hover">
+                            <h4><i class="fas fa-brain" aria-hidden="true"></i>Inteligência artificial</h4>
+                            <ul class="tool-list">
+                                <li><span class="tool-logo" aria-hidden="true"><img src="imagens/ferramentas/chatgpt.svg" alt="" width="24" height="24" loading="lazy" decoding="async"></span><span class="tool-name">ChatGPT</span></li>
+                                <li><span class="tool-logo" aria-hidden="true"><img src="imagens/ferramentas/codex.svg" alt="" width="24" height="24" loading="lazy" decoding="async"></span><span class="tool-name">Codex</span></li>
+                            </ul>
+                        </article>
+                    </div>
+                </div>
+
             </div>
         </div>
     </section>
@@ -2045,6 +2253,15 @@ dialog.addEventListener('click', event => { if (event.target === dialog) dialog.
     <!-- JavaScript -->
     <script>
         document.addEventListener('DOMContentLoaded', function() {
+            const diplomaDialog = document.getElementById('diploma-dialog');
+            const openDiplomaButton = document.getElementById('open-diploma-dialog');
+            const closeDiplomaButton = document.getElementById('diploma-dialog-close');
+            openDiplomaButton.addEventListener('click', () => diplomaDialog.showModal());
+            closeDiplomaButton.addEventListener('click', () => diplomaDialog.close());
+            diplomaDialog.addEventListener('click', event => {
+                if (event.target === diplomaDialog) diplomaDialog.close();
+            });
+
             const certificateDialog = document.getElementById('certificate-image-dialog');
             const expandedCertificate = document.getElementById('certificate-image-expanded');
             document.querySelectorAll('#certificacoes img').forEach(image => {
@@ -2514,6 +2731,28 @@ dialog.addEventListener('click', event => { if (event.target === dialog) dialog.
         });
 
     </script>  
+    <dialog id="diploma-dialog" aria-labelledby="diploma-dialog-title">
+        <div class="diploma-dialog-shell">
+            <div class="diploma-dialog-head">
+                <p class="text-xs uppercase tracking-[0.18em] text-[#A7A8F8]">Diploma de graduação</p>
+                <button id="diploma-dialog-close" type="button" aria-label="Fechar detalhes do diploma">Fechar ×</button>
+            </div>
+            <div class="diploma-dialog-content">
+                <img src="imagens/formacao/diploma-gestao-portuaria.png" alt="Diploma de conclusão do curso superior de tecnologia em Gestão Portuária, emitido pelo Centro Universitário Ateneu" loading="lazy">
+                <div>
+                    <h2 id="diploma-dialog-title" class="text-2xl font-bold mb-4">Tecnólogo em Gestão Portuária</h2>
+                    <h3>Centro Universitário Ateneu</h3>
+                    <p>Curso Superior de Tecnologia em Gestão Portuária, com formação em gestão portuária e logística.</p>
+                    <ul>
+                        <li>Conclusão do curso: 11 de outubro de 2017.</li>
+                        <li>Colação de grau: 18 de março de 2025.</li>
+                        <li>Diploma emitido em Fortaleza: 17 de abril de 2025.</li>
+                    </ul>
+                    <p>Formação relacionada à movimentação e armazenagem de cargas, gestão de processos, planejamento e cadeia de suprimentos.</p>
+                </div>
+            </div>
+        </div>
+    </dialog>
     <dialog id="certificate-image-dialog" aria-label="Imagem ampliada do certificado">
         <button id="certificate-image-close" type="button" aria-label="Fechar imagem ampliada">Fechar ×</button>
         <img id="certificate-image-expanded" alt="">
