@@ -723,13 +723,13 @@
         #experiencia .experience-list::-webkit-scrollbar-track { border-radius: 999px; background: rgba(167, 168, 248, .08); }
         #experiencia .experience-list::-webkit-scrollbar-thumb { border: 2px solid transparent; border-radius: 999px; background: rgba(167, 168, 248, .58); background-clip: padding-box; }
         #certificacoes > .space-y-6,
-        #ferramentas > .tools-grid { max-height: min(72vh, 54rem); overflow-y: auto; padding-right: .6rem; overscroll-behavior: contain; scrollbar-color: rgba(167, 168, 248, .58) rgba(167, 168, 248, .08); scrollbar-width: thin; }
+        #competencias > .competency-scroll { max-height: min(72vh, 54rem); overflow-y: auto; padding-right: .6rem; overscroll-behavior: contain; scrollbar-color: rgba(167, 168, 248, .58) rgba(167, 168, 248, .08); scrollbar-width: thin; }
         #certificacoes > .space-y-6::-webkit-scrollbar,
-        #ferramentas > .tools-grid::-webkit-scrollbar { width: .55rem; }
+        #competencias > .competency-scroll::-webkit-scrollbar { width: .55rem; }
         #certificacoes > .space-y-6::-webkit-scrollbar-track,
-        #ferramentas > .tools-grid::-webkit-scrollbar-track { border-radius: 999px; background: rgba(167, 168, 248, .08); }
+        #competencias > .competency-scroll::-webkit-scrollbar-track { border-radius: 999px; background: rgba(167, 168, 248, .08); }
         #certificacoes > .space-y-6::-webkit-scrollbar-thumb,
-        #ferramentas > .tools-grid::-webkit-scrollbar-thumb { border: 2px solid transparent; border-radius: 999px; background: rgba(167, 168, 248, .58); background-clip: padding-box; }
+        #competencias > .competency-scroll::-webkit-scrollbar-thumb { border: 2px solid transparent; border-radius: 999px; background: rgba(167, 168, 248, .58); background-clip: padding-box; }
         #experiencia .experience-entry {
             padding: clamp(1.35rem, 2.5vw, 2rem);
             border-radius: 1rem;
@@ -743,7 +743,7 @@
         #educacao .card-hover ul { line-height: 1.65; }
         #educacao .card-hover,
         #certificacoes .card-hover,
-        #ferramentas .tool-category {
+        #competencias .competency-summary-body {
             padding: clamp(1.35rem, 2.5vw, 2rem);
             border: 0;
             border-radius: 1rem;
@@ -752,7 +752,7 @@
         }
         #educacao .card-hover:hover,
         #certificacoes .card-hover:hover,
-        #ferramentas .tool-category:hover { transform: none; border-color: transparent; box-shadow: none; }
+        #competencias .competency-summary-card:hover { transform: none; border-color: transparent; box-shadow: none; }
         #educacao .education-card { display: flex; min-width: 0; height: 100%; flex-direction: column; gap: 1rem; }
         #educacao .education-card-header { display: flex; min-height: 6rem; align-items: center; gap: 1rem; }
         #educacao .education-card-icon { display: grid; width: 3rem; height: 3rem; flex: 0 0 3rem; place-items: center; border-radius: 50%; background: rgba(167, 168, 248, .12); color: #A7A8F8; }
@@ -763,42 +763,75 @@
         #educacao .education-card-description { margin: 0; color: rgba(246, 249, 220, .82); font-size: .94rem; line-height: 1.7; }
         #educacao .education-card-action { margin-top: auto; padding-top: .25rem; }
         #educacao .education-card-action button { max-width: 100%; white-space: normal; text-align: left; }
-        #ferramentas .tool-category { display: flex; min-width: 0; min-height: 12rem; flex-direction: column; }
-        #ferramentas .tool-category h4 { display: flex; align-items: center; gap: 1rem; margin: 0; color: #F6F9DC; font-size: 1.0625rem; font-weight: 700; line-height: 1.4; }
-        #ferramentas .tool-category h4 i { display: grid; width: 3rem; height: 3rem; flex: 0 0 3rem; place-items: center; border-radius: 50%; background: rgba(167, 168, 248, .12); color: #A7A8F8; font-size: 1.5rem; }
-        #ferramentas .tool-list {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr));
-            align-content: start;
-            gap: .65rem;
-            margin: 1.2rem 0 0;
-            padding: 0;
-            list-style: none;
+        #competencias .competency-intro { margin: -.6rem 0 1.5rem; color: rgba(246, 249, 220, .76); font-size: .97rem; line-height: 1.6; }
+        #competencias .competency-scroll { scrollbar-gutter: stable; }
+        #competencias .competency-overview { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.25rem; padding: .2rem; }
+        #competencias .competency-summary-card { position: relative; display: flex; flex-direction: column; min-width: 0; isolation: isolate; border: 0; border-radius: 1rem; background: linear-gradient(145deg, rgba(31, 35, 75, .72), rgba(16, 19, 47, .86)); transition: box-shadow .18s ease; }
+        #competencias .competency-summary-image { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: contain; border-radius: 1rem 1rem 0 0; }
+        #competencias .competency-summary-body { display: flex; flex: 1; flex-direction: column; border-radius: 0 0 1rem 1rem; }
+        .competency-eyebrow { margin: 0 0 .55rem; color: #A7A8F8; font-size: .7rem; font-weight: 700; line-height: 1.5; letter-spacing: .12em; text-transform: uppercase; }
+        #competencias .competency-summary-body h4 { margin: 0 0 .75rem; color: #F6F9DC; font-size: 1.125rem; line-height: 1.45; font-weight: 700; }
+        #competencias .competency-summary-text { margin: 0 0 1.4rem; color: rgba(246, 249, 220, .8); font-size: .9rem; line-height: 1.6; }
+        #competencias .competency-open { align-self: flex-start; margin-top: auto; padding: .25rem 0; border: 0; background: transparent; color: #A7A8F8; font: inherit; font-size: .9rem; font-weight: 700; text-align: left; }
+        #competencias .competency-open::after { content: ""; position: absolute; inset: 0; z-index: 1; border-radius: 1rem; cursor: pointer; }
+        #competencias .competency-summary-card:hover { box-shadow: inset 0 0 0 1px rgba(167, 168, 248, .35); }
+        #competencias .competency-summary-card:is(:hover, :focus-within) .competency-open { color: #C4C5FF; }
+        @media (prefers-reduced-motion: reduce) { #competencias .competency-summary-card { transition: none; } }
+        #competencias .competency-summary-card:focus-within { outline: 2px solid #A7A8F8; outline-offset: 2px; }
+        #competencias .competency-open:focus-visible { outline: none; }
+        #competencias .competency-scroll:focus-visible { outline: 2px solid #A7A8F8; outline-offset: 2px; }
+        #competency-dialog { width: min(1280px, calc(100vw - 1rem)); max-width: none; max-height: calc(100dvh - 1rem); overflow: auto; padding: 0; border: 1px solid rgba(167, 168, 248, .14); border-radius: 1.1rem; background: #10132c; color: #F6F9DC; box-shadow: 0 24px 80px rgba(0, 0, 0, .45); scrollbar-color: rgba(167, 168, 248, .5) transparent; }
+        #competency-dialog::backdrop { background: rgba(3, 5, 18, .84); backdrop-filter: blur(6px); }
+        .competency-dialog-head { position: sticky; top: 0; z-index: 2; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: flex-start; gap: .65rem 1rem; padding: 1.25rem 1.5rem; border-bottom: 1px solid rgba(167, 168, 248, .1); background: #10132c; }
+        .competency-dialog-heading { display: flex; align-items: center; gap: .85rem; min-width: 0; }
+        .competency-dialog-symbol { display: grid; place-items: center; flex: 0 0 2.6rem; height: 2.6rem; border-radius: .8rem; background: rgba(167, 168, 248, .1); color: #A7A8F8; font-size: 1.1rem; }
+        #competency-dialog .competency-eyebrow { margin-bottom: .3rem; font-size: .65rem; }
+        #competency-dialog-title { margin: 0; font-size: clamp(1.15rem, 2vw, 1.55rem); font-weight: 700; line-height: 1.3; }
+        #competency-dialog-close { flex: none; min-height: 2.75rem; padding: .5rem .75rem; border: 1px solid rgba(167, 168, 248, .25); border-radius: .6rem; background: rgba(167, 168, 248, .06); color: #F6F9DC; font: inherit; font-size: .85rem; }
+        #competency-dialog-close:focus-visible { outline: 2px solid #A7A8F8; outline-offset: 3px; }
+        .competency-dialog-layout { padding: 1.25rem 1.5rem; }
+        .competency-brief-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem 2rem; align-items: start; }
+        .competency-brief-block { min-width: 0; padding-left: .85rem; border-left: 2px solid rgba(167, 168, 248, .32); }
+        #competency-dialog-detail h3 { display: flex; align-items: center; gap: .5rem; margin: 0 0 .6rem; color: #A7A8F8; font-size: .85rem; font-weight: 700; line-height: 1.4; }
+        .competency-brief-block h3 > i { flex: 0 0 1rem; text-align: center; font-size: .85rem; }
+        .competency-brief-block p { margin: 0; color: rgba(246, 249, 220, .9); font-size: .94rem; line-height: 1.6; overflow-wrap: break-word; }
+        @media (max-width: 600px) {
+            .competency-dialog-head { padding: .85rem; gap: .65rem; }
+            .competency-dialog-heading { gap: .6rem; }
+            .competency-dialog-symbol { flex-basis: 2rem; height: 2rem; font-size: .9rem; border-radius: .6rem; }
+            #competency-dialog-title { font-size: 1.1rem; }
+            .competency-dialog-layout { padding: .9rem; }
+            .competency-brief-grid { grid-template-columns: minmax(0, 1fr); gap: .95rem; }
+            .competency-brief-block { padding-left: .6rem; }
+            .competency-brief-block p { font-size: .94rem; line-height: 1.55; }
         }
-        #ferramentas .tool-list li {
-            display: flex;
-            min-width: 0;
-            min-height: 3.4rem;
-            align-items: center;
-            gap: .7rem;
-            padding: .65rem .7rem;
-            border: 1px solid rgba(167, 168, 248, .1);
-            border-radius: .75rem;
-            background: rgba(167, 168, 248, .045);
+        .competency-dialog-context { display: block; grid-column: 1 / -1; margin: 0 0 0 3.45rem; color: rgba(246, 249, 220, .8); font-size: .9rem; line-height: 1.5; }
+        .competency-brief-tools { gap: 1.25rem 2rem; align-items: start; }
+        .competency-tools-group { padding-left: .85rem; }
+        #competency-dialog-detail.competency-brief-tools h3 { margin-bottom: .6rem; font-size: .85rem; }
+        .competency-brief-tools .tool-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .4rem .75rem; margin: 0; padding: 0; list-style: none; }
+        .competency-brief-tools .tool-list li { display: flex; align-items: center; gap: .5rem; min-width: 0; min-height: 2rem; }
+        .competency-brief-tools .tool-logo { display: grid; place-items: center; flex: 0 0 1.75rem; width: 1.75rem; height: 1.75rem; border-radius: .4rem; background: #F4F6FC; }
+        .competency-brief-tools .tool-logo img { display: block; width: 1.2rem; height: 1.2rem; object-fit: contain; }
+        .competency-brief-tools .tool-name { min-width: 0; color: rgba(246, 249, 220, .94); font-size: .875rem; line-height: 1.4; overflow-wrap: break-word; }
+        @media (min-width: 1150px) { .competency-brief-tools .tool-list { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+        @media (max-width: 600px) {
+            .competency-dialog-context { margin-left: 0; font-size: .875rem; }
+            #competency-dialog-detail.competency-brief-tools { gap: .85rem; }
+            #competency-dialog-detail.competency-brief-tools h3 { margin-bottom: .4rem; font-size: .82rem; }
+            .competency-tools-group { padding-left: .6rem; }
+            .competency-brief-tools .tool-list { display: flex; flex-wrap: wrap; gap: .35rem .8rem; }
+            .competency-brief-tools .tool-list li { min-height: 1.5rem; gap: .35rem; max-width: 100%; }
+            .competency-brief-tools .tool-logo { flex-basis: 1.4rem; width: 1.4rem; height: 1.4rem; border-radius: .3rem; }
+            .competency-brief-tools .tool-logo img { width: 1rem; height: 1rem; }
+            .competency-brief-tools .tool-name { font-size: .84rem; line-height: 1.35; }
         }
-        #ferramentas .tool-logo {
-            display: grid;
-            width: 2.25rem;
-            height: 2.25rem;
-            flex: 0 0 2.25rem;
-            place-items: center;
-            border-radius: .6rem;
-            background: #F4F6FC;
-        }
-        #ferramentas .tool-logo img { display: block; width: 1.5rem; height: 1.5rem; object-fit: contain; }
-        #ferramentas .tool-name { min-width: 0; color: rgba(246, 249, 220, .92); font-size: .87rem; font-weight: 500; line-height: 1.45; overflow-wrap: break-word; }
+        @media (max-width: 1100px) { #competencias .competency-overview { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
         @media (max-width: 767px) {
-            #ferramentas .tool-category { min-height: 0; }
+            #competencias .competency-overview { grid-template-columns: minmax(0, 1fr); gap: 1rem; }
+            #competency-dialog { width: calc(100vw - 1rem); max-height: calc(100dvh - 1rem); }
+            .competency-dialog-head { gap: .65rem; }
+            #competency-dialog-close { padding-inline: .65rem; }
         }
         @media (max-width: 767px) {
             #educacao .education-card { gap: .85rem; }
@@ -1145,24 +1178,18 @@
                             Sou um profissional que coloca a mão na massa, apaixonado por tecnologia, negócios e resolução de problemas.
                         </p>
                         <p class="mt-5 text-lg leading-relaxed text-[#F6F9DC]/82">
-                            Meu propósito é compreender desafios empresariais e desenvolver soluções que contribuam para a melhoria de processos, o aumento da produtividade e da receita, a redução de custos e uma tomada de decisão mais eficiente.<span id="sobre-resumo-ellipsis" class="text-[#F6F9DC]/68"> ...</span>
+                            Minha experiência em operações, logística, supply chain, processos comerciais e administrativos, aliada às minhas competências em inteligência artificial e orquestração de agentes, automação de fluxos e processos, implantação, desenvolvimento e integração de sistemas, aplicações web, engenharia de dados, análise de dados e business intelligence, proporciona-me uma visão integrada dos negócios.<span id="sobre-resumo-ellipsis" class="text-[#F6F9DC]/68"> ...</span>
                         </p>
                         <div id="sobre-resumo-completo" class="sobre-resumo-collapse">
                             <div class="space-y-5">
                                 <p class="text-lg leading-relaxed text-[#F6F9DC]/82">
-                                    Ao longo da minha trajetória, adquiri experiência em diferentes áreas, como operações, logística, processos comerciais e administrativos. A atuação nesses segmentos, somada ao desenvolvimento de projetos de Engenharia e Análise de Dados, Business Intelligence, automação e desenvolvimento de sistemas, proporcionou-me uma visão integrada dos negócios e de suas necessidades.
+                                    Acredito na tecnologia como instrumento para resolver problemas reais, otimizar processos, aumentar a produtividade e a receita, reduzir custos e tornar a tomada de decisão mais eficiente.
                                 </p>
                                 <p class="text-lg leading-relaxed text-[#F6F9DC]/82">
-                                    Reconheço o potencial transformador da Inteligência Artificial e sua importância no cenário empresarial atual. Por isso, busco aprofundar continuamente meus conhecimentos e ampliar minha capacidade de desenvolver soluções tecnicamente consistentes, inovadoras e alinhadas aos objetivos das organizações.
+                                    Meu objetivo é consolidar-me como especialista e referência técnica na resolução de problemas empresariais, unindo conhecimento de negócios, pensamento analítico, metodologias de gestão, melhoria contínua e competências tecnológicas.
                                 </p>
                                 <p class="text-lg leading-relaxed text-[#F6F9DC]/82">
-                                    Acredito que a tecnologia não deve ser um fim em si mesma, mas um instrumento para resolver problemas reais, transformar processos e gerar resultados concretos.
-                                </p>
-                                <p class="text-lg leading-relaxed text-[#F6F9DC]/82">
-                                    Meu objetivo é consolidar-me como especialista e referência técnica na resolução de problemas empresariais, unindo conhecimento de negócios, pensamento analítico, metodologias de gestão e melhoria contínua às competências tecnológicas.
-                                </p>
-                                <p class="text-lg leading-relaxed text-[#F6F9DC]/82">
-                                    Busco oportunidades e parcerias que me permitam aplicar e aprofundar esses conhecimentos, colaborar com equipes e participar de projetos que gerem valor para as organizações.
+                                    Busco oportunidades e parcerias que me permitam aprofundar meus conhecimentos, colaborar com equipes e desenvolver soluções inovadoras, tecnicamente consistentes e alinhadas aos objetivos das organizações.
                                 </p>
                             </div>
                         </div>
@@ -1202,11 +1229,14 @@
                 <div class="text-center mb-10">
                     <h2 class="text-3xl md:text-4xl font-bold text-[#A7A8F8]">Perfil Profissional</h2>
                     <p class="section-lead text-lg md:text-xl max-w-3xl mx-auto mt-4">
-                        Uma visão organizada das minhas experiências, formações, certificações e ferramentas.
+                        Uma visão organizada das minhas competências, experiências, formações e certificações.
                     </p>
                 </div>
                 <div class="profile-tablist mb-8 flex gap-1" role="tablist" aria-label="Informações do perfil profissional">
-                    <button id="tab-experiencia" class="tab-button active px-6 py-3 font-medium text-[#A7A8F8]" role="tab" data-tab="experiencia" aria-selected="true" aria-controls="experiencia" tabindex="0">
+                    <button id="tab-competencias" class="tab-button active px-6 py-3 font-medium text-[#A7A8F8]" role="tab" data-tab="competencias" aria-selected="true" aria-controls="competencias" tabindex="0">
+                        Competências
+                    </button>
+                    <button id="tab-experiencia" class="tab-button px-6 py-3 font-medium text-[#A7A8F8]/70 hover:text-[#A7A8F8]" role="tab" data-tab="experiencia" aria-selected="false" aria-controls="experiencia" tabindex="-1">
                         Experiências
                     </button>
                     <button id="tab-educacao" class="tab-button px-6 py-3 font-medium text-[#A7A8F8]/70 hover:text-[#A7A8F8]" role="tab" data-tab="educacao" aria-selected="false" aria-controls="educacao" tabindex="-1">
@@ -1215,13 +1245,10 @@
                     <button id="tab-certificacoes" class="tab-button px-6 py-3 font-medium text-[#A7A8F8]/70 hover:text-[#A7A8F8]" role="tab" data-tab="certificacoes" aria-selected="false" aria-controls="certificacoes" tabindex="-1">
                         Certificados
                     </button>
-                    <button id="tab-ferramentas" class="tab-button px-6 py-3 font-medium text-[#A7A8F8]/70 hover:text-[#A7A8F8]" role="tab" data-tab="ferramentas" aria-selected="false" aria-controls="ferramentas" tabindex="-1">
-                        Ferramentas
-                    </button>
                 </div>
                 
                 <!-- Conteúdo das abas -->
-                <div id="experiencia" class="tab-content active" role="tabpanel" aria-labelledby="tab-experiencia" tabindex="0">
+                <div id="experiencia" class="tab-content hidden" role="tabpanel" aria-labelledby="tab-experiencia" tabindex="0">
                     <h3 class="text-2xl font-bold text-[#A7A8F8] mb-6">Experiência Profissional</h3>
                     
                     <div class="experience-list">
@@ -1461,52 +1488,93 @@
                         </div>
                     </div>
                 </div>
-                <div id="ferramentas" class="tab-content hidden" role="tabpanel" aria-labelledby="tab-ferramentas" tabindex="0">
-                    <h3 class="text-2xl font-bold text-[#A7A8F8] mb-6">Ferramentas</h3>
-                    <div class="tools-grid grid grid-cols-1 md:grid-cols-2 gap-6" tabindex="0" role="region" aria-label="Ferramentas por categoria">
-                        <article class="tool-category bg-[#080A21] p-6 rounded-lg border border-[#A7A8F8]/20 card-hover">
-                            <h4><i class="fas fa-chart-bar" aria-hidden="true"></i>Dados e BI</h4>
-                            <ul class="tool-list">
-                                <li><span class="tool-logo" aria-hidden="true"><img src="imagens/ferramentas/sql-server.svg" alt="" width="24" height="24" loading="lazy" decoding="async"></span><span class="tool-name">Microsoft SQL Server</span></li>
-                                <li><span class="tool-logo" aria-hidden="true"><img src="imagens/ferramentas/python.svg" alt="" width="24" height="24" loading="lazy" decoding="async"></span><span class="tool-name">Python</span></li>
-                                <li><span class="tool-logo" aria-hidden="true"><img src="imagens/ferramentas/bigquery.svg" alt="" width="24" height="24" loading="lazy" decoding="async"></span><span class="tool-name">Google BigQuery</span></li>
-                                <li><span class="tool-logo" aria-hidden="true"><img src="imagens/ferramentas/fabric.svg" alt="" width="24" height="24" loading="lazy" decoding="async"></span><span class="tool-name">Microsoft Fabric</span></li>
-                                <li><span class="tool-logo" aria-hidden="true"><img src="imagens/ferramentas/power-bi.svg" alt="" width="24" height="24" loading="lazy" decoding="async"></span><span class="tool-name">Microsoft Power BI</span></li>
-                                <li><span class="tool-logo" aria-hidden="true"><img src="imagens/ferramentas/power-query.svg" alt="" width="24" height="24" loading="lazy" decoding="async"></span><span class="tool-name">Microsoft Power Query</span></li>
-                                <li><span class="tool-logo" aria-hidden="true"><img src="imagens/ferramentas/power-bi.svg" alt="" width="24" height="24" loading="lazy" decoding="async"></span><span class="tool-name">Power BI Service</span></li>
-                                <li><span class="tool-logo" aria-hidden="true"><img src="imagens/ferramentas/dax.svg" alt="" width="24" height="24" loading="lazy" decoding="async"></span><span class="tool-name">DAX</span></li>
-                                <li><span class="tool-logo" aria-hidden="true"><img src="imagens/ferramentas/excel.svg" alt="" width="24" height="24" loading="lazy" decoding="async"></span><span class="tool-name">Microsoft Excel</span></li>
-                            </ul>
-                        </article>
-                        <article class="tool-category bg-[#080A21] p-6 rounded-lg border border-[#A7A8F8]/20 card-hover">
-                            <h4><i class="fas fa-code" aria-hidden="true"></i>Desenvolvimento</h4>
-                            <ul class="tool-list">
-                                <li><span class="tool-logo" aria-hidden="true"><img src="imagens/ferramentas/apps-script.svg" alt="" width="24" height="24" loading="lazy" decoding="async"></span><span class="tool-name">Google Apps Script</span></li>
-                                <li><span class="tool-logo" aria-hidden="true"><img src="imagens/ferramentas/powerapps.svg" alt="" width="24" height="24" loading="lazy" decoding="async"></span><span class="tool-name">Microsoft PowerApps</span></li>
-                                <li><span class="tool-logo" aria-hidden="true"><img src="imagens/ferramentas/html.svg" alt="" width="24" height="24" loading="lazy" decoding="async"></span><span class="tool-name">HTML</span></li>
-                                <li><span class="tool-logo" aria-hidden="true"><img src="imagens/ferramentas/css.svg" alt="" width="24" height="24" loading="lazy" decoding="async"></span><span class="tool-name">CSS</span></li>
-                                <li><span class="tool-logo" aria-hidden="true"><img src="imagens/ferramentas/javascript.svg" alt="" width="24" height="24" loading="lazy" decoding="async"></span><span class="tool-name">JavaScript</span></li>
-                                <li><span class="tool-logo" aria-hidden="true"><img src="imagens/ferramentas/git.svg" alt="" width="24" height="24" loading="lazy" decoding="async"></span><span class="tool-name">Git</span></li>
-                                <li><span class="tool-logo" aria-hidden="true"><img src="imagens/ferramentas/github.svg" alt="" width="24" height="24" loading="lazy" decoding="async"></span><span class="tool-name">GitHub</span></li>
-                            </ul>
-                        </article>
-                        <article class="tool-category bg-[#080A21] p-6 rounded-lg border border-[#A7A8F8]/20 card-hover">
-                            <h4><i class="fas fa-cloud" aria-hidden="true"></i>Plataformas e produtividade</h4>
-                            <ul class="tool-list">
-                                <li><span class="tool-logo" aria-hidden="true"><img src="imagens/ferramentas/sharepoint.svg" alt="" width="24" height="24" loading="lazy" decoding="async"></span><span class="tool-name">Microsoft SharePoint</span></li>
-                                <li><span class="tool-logo" aria-hidden="true"><img src="imagens/ferramentas/drive.svg" alt="" width="24" height="24" loading="lazy" decoding="async"></span><span class="tool-name">Google Drive</span></li>
-                                <li><span class="tool-logo" aria-hidden="true"><img src="imagens/ferramentas/workspace.svg" alt="" width="24" height="24" loading="lazy" decoding="async"></span><span class="tool-name">Google Workspace</span></li>
-                                <li><span class="tool-logo" aria-hidden="true"><img src="imagens/ferramentas/sheets.svg" alt="" width="24" height="24" loading="lazy" decoding="async"></span><span class="tool-name">Planilhas Google</span></li>
-                                <li><span class="tool-logo" aria-hidden="true"><img src="imagens/ferramentas/visio.svg" alt="" width="24" height="24" loading="lazy" decoding="async"></span><span class="tool-name">Microsoft Visio</span></li>
-                            </ul>
-                        </article>
-                        <article class="tool-category bg-[#080A21] p-6 rounded-lg border border-[#A7A8F8]/20 card-hover">
-                            <h4><i class="fas fa-brain" aria-hidden="true"></i>Inteligência artificial</h4>
-                            <ul class="tool-list">
-                                <li><span class="tool-logo" aria-hidden="true"><img src="imagens/ferramentas/chatgpt.svg" alt="" width="24" height="24" loading="lazy" decoding="async"></span><span class="tool-name">ChatGPT</span></li>
-                                <li><span class="tool-logo" aria-hidden="true"><img src="imagens/ferramentas/codex.svg" alt="" width="24" height="24" loading="lazy" decoding="async"></span><span class="tool-name">Codex</span></li>
-                            </ul>
-                        </article>
+                <div id="competencias" class="tab-content active" role="tabpanel" aria-labelledby="tab-competencias" tabindex="0">
+                    <h3 class="text-2xl font-bold text-[#A7A8F8] mb-6">Competências</h3>
+                    <p class="competency-intro">Conheça minhas áreas de atuação, seus contextos de aplicação e as ferramentas que utilizo.</p>
+                    <div class="competency-scroll" tabindex="0" role="region" aria-label="Categorias de competências">
+                        <div class="competency-overview">
+                            <article class="competency-summary-card">
+                                <img class="competency-summary-image" src="imagens/competencias/dados.png" alt="" width="320" height="180" loading="lazy" decoding="async">
+                                <div class="competency-summary-body">
+                                    <p class="competency-eyebrow">Técnicas</p>
+                                    <h4>Dados e integração</h4>
+                                    <p class="competency-summary-text">Da origem dos dados à organização de uma base para análise.</p>
+                                    <button class="competency-open" type="button" data-competency-detail="dados" aria-haspopup="dialog" aria-controls="competency-dialog" aria-label="Explorar Dados e integração">Explorar detalhes <span aria-hidden="true">→</span></button>
+                                </div>
+                            </article>
+                            <article class="competency-summary-card">
+                                <img class="competency-summary-image" src="imagens/competencias/bi.png" alt="" width="320" height="180" loading="lazy" decoding="async">
+                                <div class="competency-summary-body">
+                                    <p class="competency-eyebrow">Técnicas</p>
+                                    <h4>Business Intelligence e análise</h4>
+                                    <p class="competency-summary-text">Transformar dados em indicadores e leituras úteis para decidir.</p>
+                                    <button class="competency-open" type="button" data-competency-detail="bi" aria-haspopup="dialog" aria-controls="competency-dialog" aria-label="Explorar Business Intelligence e análise">Explorar detalhes <span aria-hidden="true">→</span></button>
+                                </div>
+                            </article>
+                            <article class="competency-summary-card">
+                                <img class="competency-summary-image" src="imagens/competencias/ia.png" alt="" width="320" height="180" loading="lazy" decoding="async">
+                                <div class="competency-summary-body">
+                                    <p class="competency-eyebrow">Técnicas</p>
+                                    <h4>Inteligência artificial e automação</h4>
+                                    <p class="competency-summary-text">Aplicar IA e automação à resolução de problemas e aos fluxos de trabalho.</p>
+                                    <button class="competency-open" type="button" data-competency-detail="ia" aria-haspopup="dialog" aria-controls="competency-dialog" aria-label="Explorar Inteligência artificial e automação">Explorar detalhes <span aria-hidden="true">→</span></button>
+                                </div>
+                            </article>
+                            <article class="competency-summary-card">
+                                <img class="competency-summary-image" src="imagens/competencias/sistemas.png" alt="" width="320" height="180" loading="lazy" decoding="async">
+                                <div class="competency-summary-body">
+                                    <p class="competency-eyebrow">Técnicas</p>
+                                    <h4>Sistemas, web e integrações</h4>
+                                    <p class="competency-summary-text">Desenvolver aplicações e conectar sistemas à realidade dos processos.</p>
+                                    <button class="competency-open" type="button" data-competency-detail="sistemas" aria-haspopup="dialog" aria-controls="competency-dialog" aria-label="Explorar Sistemas, web e integrações">Explorar detalhes <span aria-hidden="true">→</span></button>
+                                </div>
+                            </article>
+                            <article class="competency-summary-card">
+                                <img class="competency-summary-image" src="imagens/competencias/negocios.png" alt="" width="320" height="180" loading="lazy" decoding="async">
+                                <div class="competency-summary-body">
+                                    <p class="competency-eyebrow">Negócios e processos</p>
+                                    <h4>Negócios, análise e projetos</h4>
+                                    <p class="competency-summary-text">Compreender desafios e organizar soluções alinhadas aos objetivos do negócio.</p>
+                                    <button class="competency-open" type="button" data-competency-detail="negocios" aria-haspopup="dialog" aria-controls="competency-dialog" aria-label="Explorar Negócios, análise e projetos">Explorar detalhes <span aria-hidden="true">→</span></button>
+                                </div>
+                            </article>
+                            <article class="competency-summary-card">
+                                <img class="competency-summary-image" src="imagens/competencias/qualidade.png" alt="" width="320" height="180" loading="lazy" decoding="async">
+                                <div class="competency-summary-body">
+                                    <p class="competency-eyebrow">Negócios e processos</p>
+                                    <h4>Qualidade e melhoria contínua</h4>
+                                    <p class="competency-summary-text">Investigar causas, compreender processos e orientar melhorias.</p>
+                                    <button class="competency-open" type="button" data-competency-detail="qualidade" aria-haspopup="dialog" aria-controls="competency-dialog" aria-label="Explorar Qualidade e melhoria contínua">Explorar detalhes <span aria-hidden="true">→</span></button>
+                                </div>
+                            </article>
+                            <article class="competency-summary-card">
+                                <img class="competency-summary-image" src="imagens/competencias/operacoes.png" alt="" width="320" height="180" loading="lazy" decoding="async">
+                                <div class="competency-summary-body">
+                                    <p class="competency-eyebrow">Negócios e processos</p>
+                                    <h4>Operações, logística e supply chain</h4>
+                                    <p class="competency-summary-text">Uma base de experiência operacional para entender os fluxos do negócio.</p>
+                                    <button class="competency-open" type="button" data-competency-detail="operacoes" aria-haspopup="dialog" aria-controls="competency-dialog" aria-label="Explorar Operações, logística e supply chain">Explorar detalhes <span aria-hidden="true">→</span></button>
+                                </div>
+                            </article>
+                            <article class="competency-summary-card">
+                                <img class="competency-summary-image" src="imagens/competencias/lideranca.png" alt="" width="320" height="180" loading="lazy" decoding="async">
+                                <div class="competency-summary-body">
+                                    <p class="competency-eyebrow">Negócios e processos</p>
+                                    <h4>Relacionamento, decisões e liderança</h4>
+                                    <p class="competency-summary-text">Colaborar, compartilhar conhecimento e apoiar decisões com contexto.</p>
+                                    <button class="competency-open" type="button" data-competency-detail="lideranca" aria-haspopup="dialog" aria-controls="competency-dialog" aria-label="Explorar Relacionamento, decisões e liderança">Explorar detalhes <span aria-hidden="true">→</span></button>
+                                </div>
+                            </article>
+                            <article class="competency-summary-card">
+                                <img class="competency-summary-image" src="imagens/competencias/ferramentas.png" alt="" width="320" height="180" loading="lazy" decoding="async">
+                                <div class="competency-summary-body">
+                                    <p class="competency-eyebrow">Recursos de trabalho</p>
+                                    <h4>Ferramentas e tecnologias</h4>
+                                    <p class="competency-summary-text">Linguagens, plataformas e aplicações organizadas por contexto de uso.</p>
+                                    <button class="competency-open" type="button" data-competency-detail="ferramentas" aria-haspopup="dialog" aria-controls="competency-dialog" aria-label="Explorar Ferramentas e tecnologias">Explorar detalhes <span aria-hidden="true">→</span></button>
+                                </div>
+                            </article>
+                        </div>
                     </div>
                 </div>
 
@@ -2291,6 +2359,41 @@ dialog.addEventListener('click', event => { if (event.target === dialog) dialog.
             const mobileMenu = document.getElementById('mobile-menu');
             const mobileMenuIcon = mobileMenuButton ? mobileMenuButton.querySelector('i') : null;
             const tabButtons = document.querySelectorAll('.tab-button');
+            const competencyDialog = document.getElementById('competency-dialog');
+            const competencyDetail = document.getElementById('competency-dialog-detail');
+            let competencyTrigger = null;
+            let competencyPreviousOverflow = '';
+            document.querySelectorAll('[data-competency-detail]').forEach(button => {
+                button.addEventListener('click', () => {
+                    const template = document.getElementById('competency-detail-' + button.dataset.competencyDetail);
+                    if (!template || competencyDialog.open) return;
+                    competencyTrigger = button;
+                    document.getElementById('competency-dialog-title').textContent = template.dataset.title;
+                    document.getElementById('competency-dialog-group').textContent = template.dataset.group;
+                    document.getElementById('competency-dialog-context').textContent = template.dataset.context;
+                    document.getElementById('competency-dialog-icon').className = 'fas ' + template.dataset.icon;
+                    competencyDetail.classList.toggle('competency-brief-tools', button.dataset.competencyDetail === 'ferramentas');
+                    competencyDialog.classList.toggle('competency-tools-dialog', button.dataset.competencyDetail === 'ferramentas');
+                    competencyDetail.replaceChildren(template.content.cloneNode(true));
+                    competencyPreviousOverflow = document.body.style.overflow;
+                    competencyDialog.showModal();
+                    document.body.style.overflow = 'hidden';
+                    competencyDialog.scrollTop = 0;
+                });
+            });
+            document.getElementById('competency-dialog-close').addEventListener('click', () => competencyDialog.close());
+            competencyDialog.addEventListener('click', event => {
+                if (event.target !== competencyDialog) return;
+                const rect = competencyDialog.getBoundingClientRect();
+                if (event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom) competencyDialog.close();
+            });
+            competencyDialog.addEventListener('close', () => {
+                document.body.style.overflow = competencyPreviousOverflow;
+                competencyDialog.classList.remove('competency-tools-dialog');
+                competencyDetail.replaceChildren();
+                if (competencyTrigger && competencyTrigger.isConnected) competencyTrigger.focus({ preventScroll: true });
+            });
+
             const navLinks = document.querySelectorAll('[data-nav-link]');
             const sectionElements = Array.from(document.querySelectorAll('section[id]'));
             const projectFilterControls = {
@@ -2731,6 +2834,106 @@ dialog.addEventListener('click', event => { if (event.target === dialog) dialog.
         });
 
     </script>  
+    <template id="competency-detail-dados" data-title="Dados e integração" data-group="Técnicas" data-icon="fa-database" data-context="Organizo e integro informações para construir bases que apoiem análises, indicadores e sistemas.">
+        <section class="competency-brief-block"><h3><i class="fas fa-database" aria-hidden="true"></i>Modelagem e armazenamento</h3><p>Banco de dados, relacionamentos e data warehouse para organizar registros e facilitar consultas.</p></section>
+        <section class="competency-brief-block"><h3><i class="fas fa-exchange-alt" aria-hidden="true"></i>Integração e ETL</h3><p>Conectar fontes e preparar informações por meio de pipelines, extração, transformação e carregamento.</p></section>
+        <section class="competency-brief-block"><h3><i class="fas fa-check-circle" aria-hidden="true"></i>Consistência e manutenção</h3><p>Processar e atualizar dados, considerando sua consistência e a continuidade das bases.</p></section>
+        <section class="competency-brief-block"><h3><i class="fas fa-chart-bar" aria-hidden="true"></i>Aplicação nos negócios</h3><p>Estruturar bases para relatórios, indicadores e controles alinhados às necessidades da operação.</p></section>
+    </template>
+    <template id="competency-detail-bi" data-title="Business Intelligence e análise" data-group="Técnicas" data-icon="fa-chart-bar" data-context="Transformo dados em painéis e análises que ajudam a compreender a operação e apoiar decisões.">
+        <section class="competency-brief-block"><h3><i class="fas fa-chart-line" aria-hidden="true"></i>Indicadores de desempenho</h3><p>Relacionar indicadores aos objetivos das áreas comerciais, financeiras e operacionais.</p></section>
+        <section class="competency-brief-block"><h3><i class="fas fa-search" aria-hidden="true"></i>Análise de dados</h3><p>Comparar períodos, investigar variações e compreender o contexto por trás dos resultados.</p></section>
+        <section class="competency-brief-block"><h3><i class="fas fa-chart-bar" aria-hidden="true"></i>Visualização de informações</h3><p>Organizar gráficos e filtros em painéis que facilitem a leitura e a exploração dos dados.</p></section>
+        <section class="competency-brief-block"><h3><i class="fas fa-sync-alt" aria-hidden="true"></i>Manutenção e BIaaS</h3><p>Considerar atualização, manutenção e evolução dos painéis conforme as necessidades de análise.</p></section>
+    </template>
+    <template id="competency-detail-ia" data-title="Inteligência artificial e automação" data-group="Técnicas" data-icon="fa-brain" data-context="Aplico inteligência artificial e automação para apoiar o trabalho, com contexto, critérios e revisão das saídas.">
+        <section class="competency-brief-block"><h3><i class="fas fa-comment-alt" aria-hidden="true"></i>Prompts e contexto</h3><p>Definir instruções, informações de referência e critérios para orientar as respostas da IA.</p></section>
+        <section class="competency-brief-block"><h3><i class="fas fa-project-diagram" aria-hidden="true"></i>Agentes e fluxos</h3><p>Organizar etapas e responsabilidades de agentes, articulando análise, produção e uso de ferramentas.</p></section>
+        <section class="competency-brief-block"><h3><i class="fas fa-cogs" aria-hidden="true"></i>Automação de processos</h3><p>Reduzir atividades repetitivas e conectar tarefas, com acompanhamento e validação das saídas.</p></section>
+        <section class="competency-brief-block"><h3><i class="fas fa-graduation-cap" aria-hidden="true"></i>Aprendizado de máquina</h3><p>Estudo fundamentos de modelos e suas aplicações na pós-graduação em Engenharia de Dados e IA.</p></section>
+    </template>
+    <template id="competency-detail-sistemas" data-title="Sistemas, web e integrações" data-group="Técnicas" data-icon="fa-code" data-context="Desenvolvo aplicações e integrações a partir dos requisitos e dos processos de cada organização.">
+        <section class="competency-brief-block"><h3><i class="fas fa-clipboard-list" aria-hidden="true"></i>Requisitos e estrutura</h3><p>Compreender as necessidades dos usuários e organizar os comportamentos e componentes da solução.</p></section>
+        <section class="competency-brief-block"><h3><i class="fas fa-code" aria-hidden="true"></i>Aplicações web</h3><p>Desenvolver interfaces responsivas, com informações e ações claras em diferentes tamanhos de tela.</p></section>
+        <section class="competency-brief-block"><h3><i class="fas fa-plug" aria-hidden="true"></i>Integrações e APIs</h3><p>Conectar sistemas e informações para reduzir transferências manuais e apoiar os fluxos de trabalho.</p></section>
+        <section class="competency-brief-block"><h3><i class="fas fa-cogs" aria-hidden="true"></i>Soluções sob medida</h3><p>Criar controles, aplicativos e automações adaptados à rotina e às ferramentas utilizadas pelo negócio.</p></section>
+    </template>
+    <template id="competency-detail-negocios" data-title="Negócios, análise e projetos" data-group="Negócios e processos" data-icon="fa-bullseye" data-context="Conecto a compreensão do negócio à definição de prioridades e ao desenvolvimento de soluções adequadas ao contexto.">
+        <section class="competency-brief-block"><h3><i class="fas fa-search" aria-hidden="true"></i>Análise de negócios</h3><p>Compreender objetivos, restrições e necessidades das pessoas envolvidas em cada desafio.</p></section>
+        <section class="competency-brief-block"><h3><i class="fas fa-project-diagram" aria-hidden="true"></i>Processos e requisitos</h3><p>Analisar como o trabalho acontece e traduzir necessidades em requisitos para a solução.</p></section>
+        <section class="competency-brief-block"><h3><i class="fas fa-tasks" aria-hidden="true"></i>Organização de projetos</h3><p>Estruturar entregas e prioridades e acompanhar a execução conforme os objetivos definidos.</p></section>
+        <section class="competency-brief-block"><h3><i class="fas fa-chart-line" aria-hidden="true"></i>Visão comercial e financeira</h3><p>Relacionar gestão comercial e controle orçamentário às rotinas de atendimento, pedidos e despesas.</p></section>
+    </template>
+    <template id="competency-detail-qualidade" data-title="Qualidade e melhoria contínua" data-group="Negócios e processos" data-icon="fa-check-circle" data-context="Utilizo métodos de qualidade para compreender processos, investigar problemas e orientar melhorias na rotina.">
+        <section class="competency-brief-block"><h3><i class="fas fa-project-diagram" aria-hidden="true"></i>Mapeamento e controle</h3><p>Tornar etapas, responsabilidades e interfaces dos processos mais claras e acompanhar sua execução.</p></section>
+        <section class="competency-brief-block"><h3><i class="fas fa-search" aria-hidden="true"></i>Investigação de causas</h3><p>Aplicar análise de causa raiz para examinar problemas antes de definir ações de melhoria.</p></section>
+        <section class="competency-brief-block"><h3><i class="fas fa-sync-alt" aria-hidden="true"></i>Melhoria contínua</h3><p>Usar a base de Lean Six Sigma e DMAIC para estruturar diagnóstico, mudanças e acompanhamento.</p></section>
+        <section class="competency-brief-block"><h3><i class="fas fa-clipboard-check" aria-hidden="true"></i>Auditoria e qualidade</h3><p>Relacionar procedimentos, evidências e controles à consistência da operação e à qualidade dos processos.</p></section>
+    </template>
+    <template id="competency-detail-operacoes" data-title="Operações, logística e supply chain" data-group="Negócios e processos" data-icon="fa-truck" data-context="Minha experiência em operações e logística ajuda a conectar processos, recursos e informações à realidade do negócio.">
+        <section class="competency-brief-block"><h3><i class="fas fa-ship" aria-hidden="true"></i>Operação e logística</h3><p>Conhecimentos em portos, armazenagem e transporte de cargas, conectados à cadeia de suprimentos.</p></section>
+        <section class="competency-brief-block"><h3><i class="fas fa-boxes" aria-hidden="true"></i>Estoques e materiais</h3><p>Compreender movimentação, disponibilidade e reposição de materiais para apoiar os controles operacionais.</p></section>
+        <section class="competency-brief-block"><h3><i class="fas fa-tasks" aria-hidden="true"></i>Planejamento e recursos</h3><p>Relacionar planejamento operacional, gestão de equipamentos e organização da rotina às necessidades da operação.</p></section>
+        <section class="competency-brief-block"><h3><i class="fas fa-database" aria-hidden="true"></i>Controles e sistemas</h3><p>Conectar controles administrativos e ERP à origem dos dados e às análises utilizadas pelas equipes.</p></section>
+    </template>
+    <template id="competency-detail-lideranca" data-title="Relacionamento, decisões e liderança" data-group="Negócios e processos" data-icon="fa-users" data-context="Busco construir entendimento, compartilhar conhecimentos e apoiar decisões com base nas necessidades das pessoas e do negócio.">
+        <section class="competency-brief-block"><h3><i class="fas fa-comments" aria-hidden="true"></i>Relacionamento com clientes</h3><p>Esclarecer necessidades, alinhar expectativas e manter o diálogo durante o desenvolvimento das soluções.</p></section>
+        <section class="competency-brief-block"><h3><i class="fas fa-bullseye" aria-hidden="true"></i>Problemas e decisões</h3><p>Considerar dados, contexto operacional e objetivos para avaliar alternativas e definir prioridades.</p></section>
+        <section class="competency-brief-block"><h3><i class="fas fa-chalkboard-teacher" aria-hidden="true"></i>Treinamento</h3><p>Compartilhar conhecimentos com linguagem adequada ao público, incluindo treinamentos de Excel e Power BI.</p></section>
+        <section class="competency-brief-block"><h3><i class="fas fa-users" aria-hidden="true"></i>Liderança e colaboração</h3><p>Orientar equipes, apoiar a execução do trabalho e contribuir para o desenvolvimento das pessoas.</p></section>
+    </template>
+    <template id="competency-detail-ferramentas" data-title="Ferramentas e tecnologias" data-group="Recursos de trabalho" data-icon="fa-toolbox" data-context="Utilizo estas ferramentas para analisar dados, desenvolver e integrar sistemas e automatizar processos, conforme as necessidades de cada projeto.">
+        <section class="competency-brief-block competency-tools-group"><h3>Dados e BI</h3>
+            <ul class="tool-list">
+                <li><span class="tool-logo" aria-hidden="true"><img src="imagens/ferramentas/sql-server.svg" alt="" width="20" height="20" decoding="async"></span><span class="tool-name">Microsoft SQL Server</span></li>
+                <li><span class="tool-logo" aria-hidden="true"><img src="imagens/ferramentas/sql.svg" alt="" width="20" height="20" decoding="async"></span><span class="tool-name">SQL</span></li>
+                <li><span class="tool-logo" aria-hidden="true"><img src="imagens/ferramentas/python.svg" alt="" width="20" height="20" decoding="async"></span><span class="tool-name">Python</span></li>
+                <li><span class="tool-logo" aria-hidden="true"><img src="imagens/ferramentas/bigquery.svg" alt="" width="20" height="20" decoding="async"></span><span class="tool-name">Google BigQuery</span></li>
+                <li><span class="tool-logo" aria-hidden="true"><img src="imagens/ferramentas/fabric.svg" alt="" width="20" height="20" decoding="async"></span><span class="tool-name">Microsoft Fabric</span></li>
+                <li><span class="tool-logo" aria-hidden="true"><img src="imagens/ferramentas/power-bi.svg" alt="" width="20" height="20" decoding="async"></span><span class="tool-name">Microsoft Power BI</span></li>
+                <li><span class="tool-logo" aria-hidden="true"><img src="imagens/ferramentas/power-query.svg" alt="" width="20" height="20" decoding="async"></span><span class="tool-name">Microsoft Power Query</span></li>
+                <li><span class="tool-logo" aria-hidden="true"><img src="imagens/ferramentas/power-bi.svg" alt="" width="20" height="20" decoding="async"></span><span class="tool-name">Power BI Service</span></li>
+                <li><span class="tool-logo" aria-hidden="true"><img src="imagens/ferramentas/dax.svg" alt="" width="20" height="20" decoding="async"></span><span class="tool-name">DAX</span></li>
+                <li><span class="tool-logo" aria-hidden="true"><img src="imagens/ferramentas/excel.svg" alt="" width="20" height="20" decoding="async"></span><span class="tool-name">Microsoft Excel</span></li>
+            </ul>
+        </section>
+        <section class="competency-brief-block competency-tools-group"><h3>Desenvolvimento</h3>
+            <ul class="tool-list">
+                <li><span class="tool-logo" aria-hidden="true"><img src="imagens/ferramentas/apps-script.svg" alt="" width="20" height="20" decoding="async"></span><span class="tool-name">Google Apps Script</span></li>
+                <li><span class="tool-logo" aria-hidden="true"><img src="imagens/ferramentas/powerapps.svg" alt="" width="20" height="20" decoding="async"></span><span class="tool-name">Microsoft PowerApps</span></li>
+                <li><span class="tool-logo" aria-hidden="true"><img src="imagens/ferramentas/html.svg" alt="" width="20" height="20" decoding="async"></span><span class="tool-name">HTML</span></li>
+                <li><span class="tool-logo" aria-hidden="true"><img src="imagens/ferramentas/css.svg" alt="" width="20" height="20" decoding="async"></span><span class="tool-name">CSS</span></li>
+                <li><span class="tool-logo" aria-hidden="true"><img src="imagens/ferramentas/javascript.svg" alt="" width="20" height="20" decoding="async"></span><span class="tool-name">JavaScript</span></li>
+                <li><span class="tool-logo" aria-hidden="true"><img src="imagens/ferramentas/git.svg" alt="" width="20" height="20" decoding="async"></span><span class="tool-name">Git</span></li>
+                <li><span class="tool-logo" aria-hidden="true"><img src="imagens/ferramentas/github.svg" alt="" width="20" height="20" decoding="async"></span><span class="tool-name">GitHub</span></li>
+            </ul>
+        </section>
+        <section class="competency-brief-block competency-tools-group"><h3>Plataformas e produtividade</h3>
+            <ul class="tool-list">
+                <li><span class="tool-logo" aria-hidden="true"><img src="imagens/ferramentas/sharepoint.svg" alt="" width="20" height="20" decoding="async"></span><span class="tool-name">Microsoft SharePoint</span></li>
+                <li><span class="tool-logo" aria-hidden="true"><img src="imagens/ferramentas/drive.svg" alt="" width="20" height="20" decoding="async"></span><span class="tool-name">Google Drive</span></li>
+                <li><span class="tool-logo" aria-hidden="true"><img src="imagens/ferramentas/workspace.svg" alt="" width="20" height="20" decoding="async"></span><span class="tool-name">Google Workspace</span></li>
+                <li><span class="tool-logo" aria-hidden="true"><img src="imagens/ferramentas/sheets.svg" alt="" width="20" height="20" decoding="async"></span><span class="tool-name">Planilhas Google</span></li>
+                <li><span class="tool-logo" aria-hidden="true"><img src="imagens/ferramentas/visio.svg" alt="" width="20" height="20" decoding="async"></span><span class="tool-name">Microsoft Visio</span></li>
+            </ul>
+        </section>
+        <section class="competency-brief-block competency-tools-group"><h3>Inteligência artificial</h3>
+            <ul class="tool-list">
+                <li><span class="tool-logo" aria-hidden="true"><img src="imagens/ferramentas/chatgpt.svg" alt="" width="20" height="20" decoding="async"></span><span class="tool-name">ChatGPT</span></li>
+                <li><span class="tool-logo" aria-hidden="true"><img src="imagens/ferramentas/codex.svg" alt="" width="20" height="20" decoding="async"></span><span class="tool-name">Codex</span></li>
+            </ul>
+        </section>
+    </template>
+    <dialog id="competency-dialog" aria-labelledby="competency-dialog-title" aria-describedby="competency-dialog-context">
+        <div class="competency-dialog-head">
+            <div class="competency-dialog-heading"><span class="competency-dialog-symbol" aria-hidden="true"><i id="competency-dialog-icon" class="fas fa-database"></i></span><div><p id="competency-dialog-group" class="competency-eyebrow"></p><h2 id="competency-dialog-title"></h2></div></div>
+            <button id="competency-dialog-close" type="button" autofocus aria-label="Fechar detalhes da competência">Fechar <span aria-hidden="true">×</span></button>
+            <p id="competency-dialog-context" class="competency-dialog-context"></p>
+        </div>
+        <div class="competency-dialog-layout">
+            <div id="competency-dialog-detail" class="competency-brief-grid"></div>
+        </div>
+    </dialog>
     <dialog id="diploma-dialog" aria-labelledby="diploma-dialog-title">
         <div class="diploma-dialog-shell">
             <div class="diploma-dialog-head">
