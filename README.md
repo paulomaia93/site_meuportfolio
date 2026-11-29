@@ -21,7 +21,7 @@ O versionamento, os commits, o envio ao GitHub e a publicação são controlados
 
 Atualização local de 29/11/2026, conforme a revisão de Paulo: cards de resumo substituem a navegação de abas internas. As quatro abas de Perfil seguem a ordem Competências, Experiências, Formações e Certificados. Competências é a primeira aba e o painel inicialmente selecionado.
 
-A visão geral contém nove cards: Dados e integração; Business Intelligence e análise; Inteligência artificial e automação; Sistemas, web e integrações; Negócios, análise e projetos; Qualidade e melhoria contínua; Operações, logística e supply chain; Relacionamento, decisões e liderança; Ferramentas e tecnologias.
+A visão geral contém nove cards, nesta ordem: Ferramentas e tecnologias; Dados e integração; Business Intelligence e análise; Inteligência artificial e automação; Sistemas, web e integrações; Negócios, análise e projetos; Qualidade e melhoria contínua; Operações, logística e supply chain; Relacionamento, decisões e liderança.
 
 Cada card abre um modal amplo e compacto em altura, com ícone, categoria, título e uma breve contextualização. Os oito detalhes de competências apresentam quatro blocos temáticos com ícones discretos e textos curtos sobre conhecimentos e aplicações, com cerca de 60 a 70 palavras por categoria no corpo. O detalhe de Ferramentas reúne os 24 recursos com seus ícones locais em quatro grupos compactos. Todas as janelas de competências usam até 1280 px e aproveitam a largura disponível. Em Ferramentas, os grupos têm duas ou três colunas de itens no desktop e distribuição flexível no celular. As fontes dos ícones continuam em imagens/ferramentas/FONTES.md. O estudo de aprendizado de máquina permanece identificado como formação em andamento.
 
