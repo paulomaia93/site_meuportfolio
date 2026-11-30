@@ -763,7 +763,6 @@
         #educacao .education-card-description { margin: 0; color: rgba(246, 249, 220, .82); font-size: .94rem; line-height: 1.7; }
         #educacao .education-card-action { margin-top: auto; padding-top: .25rem; }
         #educacao .education-card-action button { max-width: 100%; white-space: normal; text-align: left; }
-        #competencias .competency-intro { margin: -.6rem 0 1.5rem; color: rgba(246, 249, 220, .76); font-size: .97rem; line-height: 1.6; }
         #competencias .competency-scroll { scrollbar-gutter: stable; }
         #competencias .competency-overview { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.25rem; padding: .2rem; }
         #competencias .competency-summary-card { position: relative; display: flex; flex-direction: column; min-width: 0; isolation: isolate; border: 0; border-radius: 1rem; background: linear-gradient(145deg, rgba(31, 35, 75, .72), rgba(16, 19, 47, .86)); transition: box-shadow .18s ease; }
@@ -1090,6 +1089,32 @@
         @media (prefers-reduced-motion: reduce) {
             html, body { scroll-behavior: auto; }
             *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+        }
+
+        /* Grade compacta de competências: nove categorias, sem rolagem interna. */
+        #curriculo-tabs:has(#competencias.active) > .text-center { margin-bottom: 1rem; }
+        #curriculo-tabs:has(#competencias.active) > .text-center .section-lead { margin-top: .65rem; font-size: 1rem; line-height: 1.5; }
+        #curriculo-tabs:has(#competencias.active) .profile-tablist { margin-bottom: 1rem; }
+        #curriculo-tabs #competencias > h3 { margin-bottom: 1.5rem; }
+        #competencias > .competency-scroll { max-height: none; overflow: visible; padding: 0; scrollbar-gutter: auto; }
+        #competencias .competency-overview { grid-template-columns: repeat(3, minmax(0, 1fr)); grid-auto-rows: minmax(0, 1fr); gap: .7rem; padding: .2rem; }
+        #competencias .competency-summary-card { display: grid; grid-template-columns: 4.75rem minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr) auto; align-items: start; gap: .65rem .85rem; padding: 1rem .9rem; border-radius: 1rem; background: linear-gradient(145deg, #191c3e, #11142f); box-shadow: inset 0 0 0 1px rgba(167, 168, 248, .08); transition: background .18s ease, box-shadow .18s ease; }
+        #competencias .competency-summary-image { grid-column: 1; grid-row: 1; align-self: start; width: 4.75rem; height: 4.75rem; aspect-ratio: 1; padding: .35rem; border: 1px solid rgba(167, 168, 248, .16); border-radius: .9rem; background: linear-gradient(145deg, #25294f, #1b1f40); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .04); object-fit: contain; }
+        #competencias .competency-summary-body { display: contents; }
+        #competencias .competency-eyebrow { display: none; }
+        #competencias .competency-summary-body h4 { grid-column: 2; grid-row: 1; align-self: center; margin: 0; font-size: 1.15rem; line-height: 1.35; }
+        #competencias .competency-summary-text { grid-column: 1 / -1; grid-row: 2; align-self: start; margin: 0; font-size: .94rem; line-height: 1.45; text-align: left; color: rgba(246, 249, 220, .82); }
+        #competencias .competency-open { grid-column: 1 / -1; grid-row: 3; justify-self: start; align-self: end; min-height: 1.5rem; margin: 0; padding: 0; font-size: .9rem; line-height: 1.5; }
+        #competencias .competency-summary-card:hover { background: linear-gradient(145deg, #202449, #151834); box-shadow: inset 0 0 0 1px rgba(167, 168, 248, .3); }
+        @media (max-width: 1199px) {
+            #competencias .competency-summary-card { grid-template-columns: 3.75rem minmax(0, 1fr); gap: .65rem .7rem; }
+            #competencias .competency-summary-image { width: 3.75rem; height: 3.75rem; }
+        }
+        @media (max-width: 900px) { #competencias .competency-overview { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+        @media (max-width: 600px) {
+            #competencias .competency-overview { grid-template-columns: minmax(0, 1fr); gap: .75rem; }
+            #competencias .competency-summary-card { grid-template-columns: 4rem minmax(0, 1fr); column-gap: .85rem; row-gap: .5rem; padding-block: .7rem; }
+            #competencias .competency-summary-image { width: 4rem; height: 4rem; }
         }
     </style>
 </head>
@@ -1490,88 +1515,87 @@
                 </div>
                 <div id="competencias" class="tab-content active" role="tabpanel" aria-labelledby="tab-competencias" tabindex="0">
                     <h3 class="text-2xl font-bold text-[#A7A8F8] mb-6">Competências</h3>
-                    <p class="competency-intro">Conheça minhas áreas de atuação, seus contextos de aplicação e as ferramentas que utilizo.</p>
-                    <div class="competency-scroll" tabindex="0" role="region" aria-label="Categorias de competências">
+                    <div class="competency-scroll" role="region" aria-label="Categorias de competências">
                         <div class="competency-overview">
                             <article class="competency-summary-card">
-                                <img class="competency-summary-image" src="imagens/competencias/ferramentas.png" alt="" width="320" height="180" loading="lazy" decoding="async">
+                                <img class="competency-summary-image" src="imagens/competencias/ferramentas.svg" alt="" width="96" height="96" loading="lazy" decoding="async">
                                 <div class="competency-summary-body">
                                     <p class="competency-eyebrow">Recursos de trabalho</p>
                                     <h4>Ferramentas e tecnologias</h4>
-                                    <p class="competency-summary-text">Linguagens, plataformas e aplicações organizadas por contexto de uso.</p>
-                                    <button class="competency-open" type="button" data-competency-detail="ferramentas" aria-haspopup="dialog" aria-controls="competency-dialog" aria-label="Explorar Ferramentas e tecnologias">Explorar detalhes <span aria-hidden="true">→</span></button>
+                                    <p class="competency-summary-text">Stack para dados, sistemas e IA.</p>
+                                    <button class="competency-open" type="button" data-competency-detail="ferramentas" aria-haspopup="dialog" aria-controls="competency-dialog" aria-label="Explorar Ferramentas e tecnologias">Ver detalhes</button>
                                 </div>
                             </article>
                             <article class="competency-summary-card">
-                                <img class="competency-summary-image" src="imagens/competencias/dados.png" alt="" width="320" height="180" loading="lazy" decoding="async">
+                                <img class="competency-summary-image" src="imagens/competencias/dados.svg" alt="" width="96" height="96" loading="lazy" decoding="async">
                                 <div class="competency-summary-body">
                                     <p class="competency-eyebrow">Técnicas</p>
                                     <h4>Dados e integração</h4>
-                                    <p class="competency-summary-text">Da origem dos dados à organização de uma base para análise.</p>
-                                    <button class="competency-open" type="button" data-competency-detail="dados" aria-haspopup="dialog" aria-controls="competency-dialog" aria-label="Explorar Dados e integração">Explorar detalhes <span aria-hidden="true">→</span></button>
+                                    <p class="competency-summary-text">Modelagem e integração de dados.</p>
+                                    <button class="competency-open" type="button" data-competency-detail="dados" aria-haspopup="dialog" aria-controls="competency-dialog" aria-label="Explorar Dados e integração">Ver detalhes</button>
                                 </div>
                             </article>
                             <article class="competency-summary-card">
-                                <img class="competency-summary-image" src="imagens/competencias/bi.png" alt="" width="320" height="180" loading="lazy" decoding="async">
+                                <img class="competency-summary-image" src="imagens/competencias/bi.svg" alt="" width="96" height="96" loading="lazy" decoding="async">
                                 <div class="competency-summary-body">
                                     <p class="competency-eyebrow">Técnicas</p>
                                     <h4>Business Intelligence e análise</h4>
-                                    <p class="competency-summary-text">Transformar dados em indicadores e leituras úteis para decidir.</p>
-                                    <button class="competency-open" type="button" data-competency-detail="bi" aria-haspopup="dialog" aria-controls="competency-dialog" aria-label="Explorar Business Intelligence e análise">Explorar detalhes <span aria-hidden="true">→</span></button>
+                                    <p class="competency-summary-text">Indicadores e análises para decisões.</p>
+                                    <button class="competency-open" type="button" data-competency-detail="bi" aria-haspopup="dialog" aria-controls="competency-dialog" aria-label="Explorar Business Intelligence e análise">Ver detalhes</button>
                                 </div>
                             </article>
                             <article class="competency-summary-card">
-                                <img class="competency-summary-image" src="imagens/competencias/ia.png" alt="" width="320" height="180" loading="lazy" decoding="async">
+                                <img class="competency-summary-image" src="imagens/competencias/ia.svg" alt="" width="96" height="96" loading="lazy" decoding="async">
                                 <div class="competency-summary-body">
                                     <p class="competency-eyebrow">Técnicas</p>
                                     <h4>Inteligência artificial e automação</h4>
-                                    <p class="competency-summary-text">Aplicar IA e automação à resolução de problemas e aos fluxos de trabalho.</p>
-                                    <button class="competency-open" type="button" data-competency-detail="ia" aria-haspopup="dialog" aria-controls="competency-dialog" aria-label="Explorar Inteligência artificial e automação">Explorar detalhes <span aria-hidden="true">→</span></button>
+                                    <p class="competency-summary-text">Agentes de IA e fluxos automatizados.</p>
+                                    <button class="competency-open" type="button" data-competency-detail="ia" aria-haspopup="dialog" aria-controls="competency-dialog" aria-label="Explorar Inteligência artificial e automação">Ver detalhes</button>
                                 </div>
                             </article>
                             <article class="competency-summary-card">
-                                <img class="competency-summary-image" src="imagens/competencias/sistemas.png" alt="" width="320" height="180" loading="lazy" decoding="async">
+                                <img class="competency-summary-image" src="imagens/competencias/sistemas.svg" alt="" width="96" height="96" loading="lazy" decoding="async">
                                 <div class="competency-summary-body">
                                     <p class="competency-eyebrow">Técnicas</p>
-                                    <h4>Sistemas, web e integrações</h4>
-                                    <p class="competency-summary-text">Desenvolver aplicações e conectar sistemas à realidade dos processos.</p>
-                                    <button class="competency-open" type="button" data-competency-detail="sistemas" aria-haspopup="dialog" aria-controls="competency-dialog" aria-label="Explorar Sistemas, web e integrações">Explorar detalhes <span aria-hidden="true">→</span></button>
+                                    <h4>Sistemas e integrações</h4>
+                                    <p class="competency-summary-text">Aplicações web e integração de sistemas.</p>
+                                    <button class="competency-open" type="button" data-competency-detail="sistemas" aria-haspopup="dialog" aria-controls="competency-dialog" aria-label="Explorar Sistemas e integrações">Ver detalhes</button>
                                 </div>
                             </article>
                             <article class="competency-summary-card">
-                                <img class="competency-summary-image" src="imagens/competencias/negocios.png" alt="" width="320" height="180" loading="lazy" decoding="async">
+                                <img class="competency-summary-image" src="imagens/competencias/negocios.svg" alt="" width="96" height="96" loading="lazy" decoding="async">
                                 <div class="competency-summary-body">
                                     <p class="competency-eyebrow">Negócios e processos</p>
-                                    <h4>Negócios, análise e projetos</h4>
-                                    <p class="competency-summary-text">Compreender desafios e organizar soluções alinhadas aos objetivos do negócio.</p>
-                                    <button class="competency-open" type="button" data-competency-detail="negocios" aria-haspopup="dialog" aria-controls="competency-dialog" aria-label="Explorar Negócios, análise e projetos">Explorar detalhes <span aria-hidden="true">→</span></button>
+                                    <h4>Negócios e projetos</h4>
+                                    <p class="competency-summary-text">Requisitos, processos e gestão de projetos.</p>
+                                    <button class="competency-open" type="button" data-competency-detail="negocios" aria-haspopup="dialog" aria-controls="competency-dialog" aria-label="Explorar Negócios e projetos">Ver detalhes</button>
                                 </div>
                             </article>
                             <article class="competency-summary-card">
-                                <img class="competency-summary-image" src="imagens/competencias/qualidade.png" alt="" width="320" height="180" loading="lazy" decoding="async">
+                                <img class="competency-summary-image" src="imagens/competencias/qualidade.svg" alt="" width="96" height="96" loading="lazy" decoding="async">
                                 <div class="competency-summary-body">
                                     <p class="competency-eyebrow">Negócios e processos</p>
                                     <h4>Qualidade e melhoria contínua</h4>
-                                    <p class="competency-summary-text">Investigar causas, compreender processos e orientar melhorias.</p>
-                                    <button class="competency-open" type="button" data-competency-detail="qualidade" aria-haspopup="dialog" aria-controls="competency-dialog" aria-label="Explorar Qualidade e melhoria contínua">Explorar detalhes <span aria-hidden="true">→</span></button>
+                                    <p class="competency-summary-text">Causa raiz e melhoria de processos.</p>
+                                    <button class="competency-open" type="button" data-competency-detail="qualidade" aria-haspopup="dialog" aria-controls="competency-dialog" aria-label="Explorar Qualidade e melhoria contínua">Ver detalhes</button>
                                 </div>
                             </article>
                             <article class="competency-summary-card">
-                                <img class="competency-summary-image" src="imagens/competencias/operacoes.png" alt="" width="320" height="180" loading="lazy" decoding="async">
+                                <img class="competency-summary-image" src="imagens/competencias/operacoes.svg" alt="" width="96" height="96" loading="lazy" decoding="async">
                                 <div class="competency-summary-body">
                                     <p class="competency-eyebrow">Negócios e processos</p>
                                     <h4>Operações, logística e supply chain</h4>
-                                    <p class="competency-summary-text">Uma base de experiência operacional para entender os fluxos do negócio.</p>
-                                    <button class="competency-open" type="button" data-competency-detail="operacoes" aria-haspopup="dialog" aria-controls="competency-dialog" aria-label="Explorar Operações, logística e supply chain">Explorar detalhes <span aria-hidden="true">→</span></button>
+                                    <p class="competency-summary-text">Gestão operacional e cadeia de suprimentos.</p>
+                                    <button class="competency-open" type="button" data-competency-detail="operacoes" aria-haspopup="dialog" aria-controls="competency-dialog" aria-label="Explorar Operações, logística e supply chain">Ver detalhes</button>
                                 </div>
                             </article>
                             <article class="competency-summary-card">
-                                <img class="competency-summary-image" src="imagens/competencias/lideranca.png" alt="" width="320" height="180" loading="lazy" decoding="async">
+                                <img class="competency-summary-image" src="imagens/competencias/lideranca.svg" alt="" width="96" height="96" loading="lazy" decoding="async">
                                 <div class="competency-summary-body">
                                     <p class="competency-eyebrow">Negócios e processos</p>
-                                    <h4>Relacionamento, decisões e liderança</h4>
-                                    <p class="competency-summary-text">Colaborar, compartilhar conhecimento e apoiar decisões com contexto.</p>
-                                    <button class="competency-open" type="button" data-competency-detail="lideranca" aria-haspopup="dialog" aria-controls="competency-dialog" aria-label="Explorar Relacionamento, decisões e liderança">Explorar detalhes <span aria-hidden="true">→</span></button>
+                                    <h4>Relacionamento e liderança</h4>
+                                    <p class="competency-summary-text">Colaboração, decisões e equipes.</p>
+                                    <button class="competency-open" type="button" data-competency-detail="lideranca" aria-haspopup="dialog" aria-controls="competency-dialog" aria-label="Explorar Relacionamento e liderança">Ver detalhes</button>
                                 </div>
                             </article>
                         </div>
@@ -1810,6 +1834,7 @@
                 <div class="peexl-case-visuals">
                     <a id="peexl-case-image-link" href="#" target="_blank" rel="noopener noreferrer" aria-label="Abrir imagem do projeto em tamanho original"><img id="peexl-case-image" alt=""></a>
                     <div id="peexl-case-gallery" role="group" aria-label="Imagens do projeto"></div>
+                    <p id="peexl-case-image-caption" hidden style="margin: .8rem 0 0; color: #A7A8F8; font-size: .85rem; line-height: 1.5;"></p>
                 </div>
                 <div class="peexl-case-summary">
                     <p id="peexl-case-description"></p>
@@ -2087,6 +2112,15 @@ const projectCaseContent = {
         },
     };
 
+projectCaseContent.benchmarking = {
+    badgeOne: 'Python e API REST', badgeTwo: 'Engenharia de dados',
+    technical: 'O main.py autentica com MSAL e consulta seis tabelas dos modelos Power BI por API REST e DAX. Extrai páginas de até 20 mil linhas, valida contagens e repetições e salva as respostas JSON por origem. Consolida somente os arquivos da rodada, remove os prefixos das colunas e recarrega o dataset Power BI em lotes de até 10 mil linhas. Depois, o pandas lê o consolidado e grava a tabela no PostgreSQL. Scripts auxiliares consultam metadados e criam o dataset de destino em execuções separadas.',
+    tools: [['Python e MSAL','Autenticação e coordenação do pipeline.'],['API REST e DAX','Consulta, contagem e paginação dos modelos Power BI.'],['JSON e pandas','Respostas da API, consolidação e preparação da carga.'],['Power BI e PostgreSQL','Destinos das tabelas consolidadas.'],['Docker e Git','Ambiente de execução e versionamento.'],['Logs e validações','Registro dos auxiliares e controle das etapas.']],
+    objectives: ['Reunir indicadores dispersos entre modelos de clientes em uma base comum.','Apoiar comparações de desempenho por região e uma iniciativa com potencial de evoluir como produto.'],
+    actions: ['Investiguei as alternativas de extração dos datamarts e implementei a integração com a API REST do Power BI e consultas DAX.','Desenvolvi a extração, a consolidação por tabela e a atualização dos destinos em Python.','Implantei a rotina em servidor com Docker e atualização programada, com código versionado em Git.','Documentei configuração, fluxo e manutenção para facilitar a consulta e a continuidade do projeto.'],
+    results: [['Base comum para análise','Indicadores de contratos, cancelamentos, faturas, recebimentos, negociações ganhas e notas fiscais reunidos por origem.'],['Rotina de atualização implantada','Extração e consolidação passaram a ocorrer de forma programada no servidor. O repositório inclui a execução por Docker; o agendamento é externo.'],['Evidência técnica disponível','Código, seis tabelas de amostra e exemplos de monitoramento documentados no GitHub para consulta.']]
+};
+
 const cases = {
   portfolio: { category: 'Projeto autoral', title: 'Meu Portfólio Profissional', teaser: 'Uma apresentação da minha trajetória e projetos, hospedada no GitHub e publicada pelo GitHub Pages.', description: 'Landing page responsiva que reúne minha trajetória, competências e projetos em um único espaço. Está hospedada no GitHub e publicada pelo GitHub Pages.', badges: ['Desenvolvimento Web'], icon: 'fa-code', tags: ['web', 'html', 'css', 'javascript'], links: [
     ['GitHub', 'https://github.com/paulomaia93/site_meuportfolio/blob/main/index.html']
@@ -2097,6 +2131,7 @@ const cases = {
   'task-manager': { category: 'Sistema sob medida', title: 'Gerenciador de Tarefas', teaser: 'Aplicação web interna para gestão de tarefas, usuários e fluxos de atendimento.', description: 'Aplicação web interna para organizar tarefas e fluxos operacionais, administrar permissões e usuários e integrar pedidos a serviços de dados e arquivos.', badges: ['Sistema web', 'Gestão de tarefas'], icon: 'fa-list-check', tags: ['web', 'api', 'html', 'css', 'javascript'] },
   'peexl-management-ai': { category: 'Solução de IA', title: 'Gestão Empresarial no ChatGPT', teaser: 'Contexto, planejamento e decisões organizados para apoiar a gestão com IA.', description: 'Estrutura de gestão empresarial aplicada à PEEXL com apoio do ChatGPT. Reúne fontes locais e orientações para que a IA prepare análises e recomendações, mantendo as decisões sob responsabilidade do proprietário.', badges: ['IA aplicada', 'Gestão empresarial'], icon: 'fa-brain', tags: ['ia'] },
   materials: { category: 'Logística', title: 'Destinação de Materiais Obsoletos', teaser: 'Indicadores para orientar a destinação de materiais parados.', description: 'Projeto criado para transformar dados dispersos sobre materiais obsoletos em indicadores de destinação, reaproveitamento e devolução, apoiando decisões com gerentes e diretoria industrial.', tags: [] },
+  benchmarking: { category: 'Engenharia de Dados', title: 'Benchmarking Regional de Clientes', teaser: 'Pipeline em Python que reúne indicadores de clientes para análises por região.', description: 'Integração desenvolvida para reunir indicadores de clientes a partir de datamarts disponibilizados no Microsoft Fabric/Power BI Service. A base consolidada alimenta os destinos Power BI e PostgreSQL e apoia análises de benchmarking regional.', badges: ['Python', 'API REST e DAX', 'Power BI'], icon: 'fa-chart-line', tags: ['bi', 'python', 'api', 'sql'], links: [['GitHub', 'https://github.com/paulomaia93/benchmarking-regional']] },
   'aeris-he': { category: 'Logística', title: 'Controle Admin. e Orçamentário', teaser: 'Horas extras e recursos logísticos em uma leitura de gestão.', description: 'Projeto desenvolvido para dar controle administrativo a uma operação logística com mais de 400 funcionários, reunindo dados de horas extras, atividades, insumos, abastecimento e equipamentos para reduzir exceções e apoiar decisões semanais de gestão.', tags: [] },
   trimark: { category: 'Financeiro', title: 'Análise Financeira', teaser: 'Receitas, despesas e resultados reunidos para decidir.', description: 'Solução desenvolvida para consolidar informações financeiras de diferentes clientes e ERPs, permitindo acompanhar receitas, despesas e resultados com mais segurança e menos dependência de controles manuais.', tags: ['api'] },
   maxsul: { category: 'Suprimentos', title: 'Estoque e Suprimentos', teaser: 'Estoque e compras guiados por dados do ERP.', description: 'Projeto desenvolvido para apoiar decisões de estoque e compras em uma indústria, conectando dados do ERP Protheus para acompanhar fornecedores, pedidos, cobertura de estoque e necessidade de reposição.', tags: [] },
@@ -2108,6 +2143,7 @@ const cases = {
 };
 
 const projectFacets = {
+  benchmarking: { solution: ['bi'], area: ['management'], technology: ['power-bi', 'python', 'sql', 'api'] },
   portfolio: { solution: ['site'], area: ['digital'], technology: ['web-dev'] },
   'peexl-site': { solution: ['site'], area: ['digital'], technology: ['web-dev'] },
   'task-manager': { solution: ['web-app'], area: ['management', 'operations'], technology: ['web-dev', 'apps-script', 'bigquery', 'sql', 'api'] },
@@ -2119,10 +2155,11 @@ const projectFacets = {
   caged: { solution: ['bi'], area: ['people'], technology: ['power-bi', 'python', 'sql', 'api', 'dax'] },
   vagas: { solution: ['bi'], area: ['people', 'management'], technology: ['power-bi', 'sharepoint', 'dax'] },
 };
-const featuredProjectOrder = ['peexl-management-ai', 'materials', 'peexl-site'];
+const featuredProjectOrder = ['benchmarking', 'materials', 'task-manager', 'peexl-management-ai', 'peexl-site', 'portfolio'];
 const projectOrder = [...featuredProjectOrder, ...Object.keys(cases).filter(key => !featuredProjectOrder.includes(key))];
 
 const caseImages = {
+  benchmarking: ['arquitetura.svg', 'captura-codigo.png', 'captura-estrutura.png', 'captura-resultados.png', 'captura-monitoramento.png'],
   portfolio: ['secao-home.png', 'secao-sobre.png', 'perfil-formacoes.png', 'perfil-certificados.png', 'secao-contato.png'],
   'peexl-site': ['home-hero.png', 'jornada-diagnostico.png', 'self-service-bi.png', 'secao-projetos.png', 'sobre-peexl.png', 'planos-peexl.png'],
   'task-manager': ['login.png', 'dashboard.png', 'tarefas.png', 'configuracoes.png', 'usuarios.png'],
@@ -2135,11 +2172,13 @@ const caseImages = {
   vagas: ['vagas.png'],
 };
 const caseCovers = {
+  benchmarking: 'arquitetura.svg',
   portfolio: 'secao-home.png',
   'peexl-site': 'home-hero.png',
   'task-manager': 'login.png'
 };
 const caseImageLabels = {
+  benchmarking: ['Arquitetura atual: extração, consolidação e destinos', 'Trechos reais de main.py: paginação DAX e coordenação das cargas', 'Estrutura de pastas e contagens das amostras do repositório', 'Primeiro registro de faturas: resposta da API e JSON consolidado', 'Exemplos simulados de terminal e logs disponíveis no repositório'],
   portfolio: ['Seção Home', 'Seção Sobre Mim', 'Perfil profissional — Formações', 'Perfil profissional — Certificados e reconhecimentos', 'Seção Contato'],
   'peexl-site': ['Home — Dados que impulsionam resultados', 'Jornada e diagnóstico gratuito', 'Self-Service BI', 'Projetos PEEXL', 'Sobre e apresentação institucional', 'Planos, benefícios e preços'],
   'task-manager': ['Acesso à plataforma', 'Painel de indicadores', 'Consulta e acompanhamento de tarefas', 'Configurações do sistema', 'Gerenciamento de usuários'],
@@ -2147,6 +2186,7 @@ const caseImageLabels = {
 };
 const privateCaseNote = 'Por se tratarem de projetos reais em contextos empresariais privados, informações internas e dados pessoais não são disponibilizados publicamente, em atenção à LGPD e à confidencialidade. O acesso aos sistemas não está disponível; as imagens são ilustrativas.';
 const caseNotes = {
+  benchmarking: 'Código e dados demonstrativos disponíveis no GitHub. Os registros são fictícios; os exemplos de logs são simulações. A execução integrada requer credenciais e serviços configurados.',
   'task-manager': 'Por se tratar de um projeto real de uso privado, as informações foram desfocadas para preservar dados pessoais, em atenção à LGPD. O acesso ao sistema não está disponível; as imagens são ilustrativas.',
   'peexl-management-ai': 'Por se tratar de um projeto interno da PEEXL, as capturas apresentam exemplos do contexto de gestão com IA. O ambiente e os registros internos não estão disponíveis publicamente; as imagens são ilustrativas.',
   materials: privateCaseNote,
@@ -2270,6 +2310,9 @@ grid.addEventListener('click', event => {
     const sectionLabel = caseImageLabels[projectKey]?.[selected];
     mainImage.alt = sectionLabel || `${['task-manager', 'peexl-management-ai'].includes(projectKey) ? 'Ilustração' : 'Imagem'} ${selected + 1} do projeto ${item.title}`;
     imageLink.href = path;
+    const caption = document.getElementById('peexl-case-image-caption');
+    caption.hidden = projectKey !== 'benchmarking';
+    caption.textContent = projectKey === 'benchmarking' ? sectionLabel : '';
     gallery.querySelectorAll('button').forEach((thumb, index) => thumb.setAttribute('aria-pressed', String(index === selected)));
   };
   gallery.replaceChildren();
@@ -2477,6 +2520,34 @@ dialog.addEventListener('click', event => { if (event.target === dialog) dialog.
 
             updateActiveSectionFromScroll();
             window.addEventListener('scroll', updateActiveSectionFromScroll, { passive: true });
+
+            function alignCompetencyArea() {
+                const profile = document.getElementById('curriculo-tabs');
+                const education = document.getElementById('educacao');
+                const educationGrid = education.querySelector('.education-grid');
+                const competencyGrid = document.querySelector('#competencias .competency-overview');
+                const previousStyle = education.getAttribute('style');
+                const hidden = getComputedStyle(education).display === 'none';
+
+                if (hidden) {
+                    education.style.setProperty('display', 'block', 'important');
+                    education.style.position = 'fixed';
+                    education.style.visibility = 'hidden';
+                    education.style.width = `${profile.getBoundingClientRect().width}px`;
+                    education.style.pointerEvents = 'none';
+                }
+
+                const height = educationGrid.getBoundingClientRect().height;
+                if (hidden) {
+                    if (previousStyle === null) education.removeAttribute('style');
+                    else education.setAttribute('style', previousStyle);
+                }
+                if (height > 0) competencyGrid.style.minHeight = `${height}px`;
+            }
+
+            alignCompetencyArea();
+            window.addEventListener('resize', alignCompetencyArea);
+            if (document.fonts) document.fonts.ready.then(alignCompetencyArea);
 
             function activateTab(tabId) {
                 const activeButton = document.querySelector(`.tab-button[data-tab="${tabId}"]`);
