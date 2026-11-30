@@ -1,80 +1,68 @@
 # Portfólio Profissional — Paulo Estevão Freitas Maia
 
-Portfólio pessoal estático que reúne apresentação profissional, trajetória, competências, formação, certificados, projetos e canais de contato. A identidade visual usa tema escuro em roxo e azul, com elementos inspirados na linguagem visual da PEEXL sem substituir a identidade pessoal.
+Portfólio pessoal responsivo que apresenta minha trajetória profissional, competências, formação, certificações e projetos. O site reúne projetos de dados, automação, desenvolvimento web, operações e gestão em uma única experiência de navegação.
+
+A interface usa fundo escuro, tons de roxo e lavanda, tipografia clara e ilustrações próprias para manter uma identidade visual consistente entre as seções.
+
+## Acessar
+
+[paulomaia93.github.io/site_meuportfolio](https://paulomaia93.github.io/site_meuportfolio/)
+
+## Conteúdo do site
+
+- **Home:** apresentação e acesso às principais seções.
+- **Sobre:** resumo profissional e contexto da minha atuação.
+- **Perfil:** experiências, formações, certificados e competências.
+- **Projetos:** projetos com filtros, cartões, galerias e informações técnicas.
+- **Contato:** canais profissionais e formulário de mensagem.
+
+### Competências
+
+A visão geral organiza nove categorias em cards com ícones e acesso a detalhes:
+
+1. Ferramentas e tecnologias
+2. Dados e integração
+3. Business Intelligence e análise
+4. Inteligência artificial e automação
+5. Sistemas e integrações
+6. Negócios e projetos
+7. Qualidade e melhoria contínua
+8. Operações, logística e supply chain
+9. Relacionamento e liderança
+
+A categoria de ferramentas reúne recursos de dados e BI, desenvolvimento, produtividade e inteligência artificial. Cada categoria abre uma janela com contexto, conhecimentos e aplicações.
+
+### Projetos
+
+Os seis primeiros destaques são **Benchmarking Regional de Clientes**, **Destinação de Materiais Obsoletos**, **Gerenciador de Tarefas**, **Gestão Empresarial no ChatGPT**, **Site Institucional** e **Meu Portfólio Profissional**.
+
+A lista também inclui **Controle Administrativo e Orçamentário**, **Análise Financeira**, **Estoque e Suprimentos**, **Desempenho do Emprego Formal (CAGED)** e **Gestão e Análise de Vagas**. Os cartões podem ser filtrados por tipo de solução, área e tecnologia. Os detalhes apresentam o contexto, objetivos, execução e resultados de cada projeto, conforme o material disponível.
+
+O projeto de benchmarking possui capturas técnicas e uma arquitetura em SVG. O repositório público correspondente contém exemplos demonstrativos; seus dados de amostra são fictícios.
+
+## Como funciona
+
+O site é implementado em uma página HTML, com CSS e JavaScript no próprio arquivo. O JavaScript controla o menu para celular, as abas do perfil, os filtros dos projetos, a expansão da lista, as galerias, as janelas de detalhes e o envio do formulário.
+
+A página usa Tailwind CSS via CDN, Font Awesome 6.4.0 e as fontes Inter e Hanken Grotesk do Google Fonts. Portanto, a conexão à internet é necessária para carregar esses recursos externos.
+
+O formulário usa Formspree e está configurado no HTML. Antes de reutilizar este código em outro portfólio, substitua e valide o endpoint e os dados de contato.
+
+## Executar localmente
+
+Como o projeto é estático, pode ser aberto diretamente pelo arquivo `index.html`. Para testar por um servidor local com Python, execute na pasta do projeto:
+
+```bash
+python -m http.server 8000
+```
+
+Depois, acesse [http://localhost:8000](http://localhost:8000).
 
 ## Publicação
 
-O endereço informado no próprio portfólio é [paulomaia93.github.io/site_meuportfolio](https://paulomaia93.github.io/site_meuportfolio/). O site está hospedado no GitHub e publicado pelo GitHub Pages, conforme informação fornecida pelo proprietário. A versão atualmente servida não foi verificada durante esta atualização do README.
+O código-fonte está neste repositório e o endereço público usa GitHub Pages. Os commits e a publicação são feitos manualmente; alterações locais só aparecem no site após serem enviadas ao GitHub e publicadas pelo Pages.
 
-O versionamento, os commits, o envio ao GitHub e a publicação são controlados manualmente por Paulo. Alterações locais neste repositório não significam que o site publicado foi atualizado.
-
-## Seções e recursos
-
-- **Home:** apresentação profissional, fotografia, texto de boas-vindas e acessos para projetos e contato.
-- **Sobre:** resumo profissional expansível e áreas de atuação/competências.
-- **Perfil:** abas para experiências, formação acadêmica, certificados e reconhecimentos, e competências. A aba Competências apresenta cards de resumo por área, com imagem e janela de detalhes; inclui um card específico de ferramentas e tecnologias.
-- **Projetos:** cartões responsivos, moldura de monitor, filtros, três destaques iniciais, botão “Ver mais” e detalhes em modal com galeria.
-- **Contato:** formulário Formspree e canais profissionais.
-- Navegação responsiva entre Home, Sobre, Perfil, Projetos e Contato; menu para celular e botão “Voltar ao topo”.
-
-### Organização de Competências
-
-Atualização local de 29/11/2026, conforme a revisão de Paulo: cards de resumo substituem a navegação de abas internas. As quatro abas de Perfil seguem a ordem Competências, Experiências, Formações e Certificados. Competências é a primeira aba e o painel inicialmente selecionado.
-
-A visão geral contém nove cards, nesta ordem: Ferramentas e tecnologias; Dados e integração; Business Intelligence e análise; Inteligência artificial e automação; Sistemas, web e integrações; Negócios, análise e projetos; Qualidade e melhoria contínua; Operações, logística e supply chain; Relacionamento, decisões e liderança.
-
-Cada card abre um modal amplo e compacto em altura, com ícone, categoria, título e uma breve contextualização. Os oito detalhes de competências apresentam quatro blocos temáticos com ícones discretos e textos curtos sobre conhecimentos e aplicações, com cerca de 60 a 70 palavras por categoria no corpo. O detalhe de Ferramentas reúne os 24 recursos com seus ícones locais em quatro grupos compactos. Todas as janelas de competências usam até 1280 px e aproveitam a largura disponível. Em Ferramentas, os grupos têm duas ou três colunas de itens no desktop e distribuição flexível no celular. As fontes dos ícones continuam em imagens/ferramentas/FONTES.md. O estudo de aprendizado de máquina permanece identificado como formação em andamento.
-
-As nove imagens de imagens/competencias/ são recortes PNG da arte fornecida por Paulo. O desenho, as cores e o acabamento originais foram preservados. Os recortes não receberam filtros nem redimensionamento; apenas margens na cor do fundo para proporção 16:9. Os desenhos SVG substituídos foram arquivados fora do repositório. Os detalhes compactos usam ícones pequenos no cabeçalho; Ferramentas também exibe o ícone de cada recurso.
-
-Os cards usam o fundo, o arredondamento e os espaçamentos já validados no Perfil. A grade tem três colunas em telas acima de 1100 px, duas entre 768 e 1100 px e uma abaixo disso. A rolagem interna da visão geral foi mantida. Os detalhes de competências usam quatro blocos em duas colunas no desktop e uma no celular, com o mesmo padrão de cabeçalho, divisórias e espaçamentos validado em Ferramentas. A imagem grande e o resumo duplicado foram retirados para reduzir a altura. O botão de fechar permanece acessível. Em telas muito baixas ou com ampliação de fonte, a rolagem de segurança mantém todo o conteúdo alcançável. Suporta abertura por botão/teclado, fechamento por botão, Escape nativo e clique no fundo; ao fechar, devolve o foco ao card de origem e restaura a rolagem da página.
-
-Referências de organização consultadas na etapa anterior em 29/11/2026: [Brittany Chiang](https://brittanychiang.com/) (tecnologias associadas a experiências e projetos), [Lee Robinson](https://leerob.com/) (hierarquia textual direta) e [Josh Comeau](https://www.joshwcomeau.com/) (exploração por categorias). O novo desenho segue a preferência expressa de Paulo por cards com acesso aos detalhes, preservando a identidade pessoal.
-
-Conferências da revisão: sintaxe JavaScript; nove cards com detalhes correspondentes; contextualização preenchida por categoria; simulação de abertura, atualização de ícone e conteúdo, fechamento, retorno do foco e restauração da rolagem; quatro blocos temáticos nas oito categorias e 24 ferramentas preservadas. Ordem dos quatro botões conferida com Competências selecionada, único painel ativo e estados de teclado coerentes. A imagem grande e suas referências de execução foram retiradas dos detalhes. A revisão visual no navegador, incluindo a altura efetiva em desktop e mobile, permanece pendente: o navegador do agente bloqueou acesso a file: nesta instância, e o bloqueio não foi contornado. Nenhum commit, push ou publicação realizado por esta edição.
-
-### Projetos ativos
-
-O `index.html` contém dez projetos. Os três primeiros destaques, nessa ordem, são:
-
-1. Gestão Empresarial no ChatGPT
-2. Destinação de Materiais Obsoletos
-3. Site Institucional
-
-Os demais projetos ativos são:
-
-- Meu Portfólio Profissional
-- Gerenciador de Tarefas
-- Controle Admin. e Orçamentário
-- Análise Financeira
-- Estoque e Suprimentos
-- Desempenho do Emprego Formal (CAGED)
-- Gestão e Análise de Vagas
-
-Os filtros organizam projetos por tipo de solução, área de aplicação e tecnologia/ferramenta. Um projeto pode corresponder a mais de um critério; com filtros ativos, a interface apresenta todos os resultados correspondentes e a contagem atualizada. Power BI e DAX são critérios distintos, e DAX avançado é descrito nos detalhes técnicos dos projetos em que está documentado.
-
-Os detalhes dos projetos seguem uma estrutura comum: resumo, implementação técnica, ferramentas e recursos, objetivos, o que foi feito e resultados. Cada projeto mantém seus próprios conteúdos, imagens, avisos de privacidade e links aplicáveis. Os cases premiados mostram um troféu amarelo no cartão e no título do modal.
-
-SIPOC Pecém e Logística Aeris foram retirados da lista ativa. Pastas de imagens desses cases ainda podem existir em `imagens/projetos/`, mas não são referenciadas pelos cartões atuais.
-
-## Imagens e privacidade
-
-Fotografia, fundos, certificados, capas e capturas usadas pelo site são arquivos locais. As capas e galerias ficam organizadas por projeto em `imagens/projetos/`. Alguns projetos usam capturas de páginas; outros usam ilustrações conceituais identificadas como ilustrativas.
-
-Nos projetos privados, as capturas do Gerenciador de Tarefas foram desfocadas para ocultar dados pessoais. Os detalhes aplicáveis informam que os dados foram ocultados em atenção à LGPD e que o acesso aos sistemas não está disponível publicamente. Verifique as imagens e avisos antes de substituir ou adicionar arquivos.
-
-## Tecnologias
-
-- HTML5
-- Tailwind CSS via CDN, complementado por CSS próprio
-- JavaScript sem framework
-- Font Awesome 6.4.0
-- Google Fonts: Inter e Hanken Grotesk
-- Formspree para envio do formulário de contato
-
-O JavaScript implementa navegação, menu móvel, abas do perfil, filtros de projeto, expansão da lista, galerias, modais e envio assíncrono do formulário.
-
-## Estrutura do repositório
+## Estrutura
 
 ```text
 site_meuportfolio/
@@ -82,17 +70,27 @@ site_meuportfolio/
 ├── README.md
 └── imagens/
     ├── certificados/
-    ├── projetos/
-    │   └── <pasta-do-projeto>/
-    ├── caminho-sobre.png
-    ├── fundo-hero.png
-    └── retrato-profissional-paulo-estevao.png
+    ├── competencias/
+    ├── ferramentas/
+    ├── formacao/
+    └── projetos/
+        └── <pasta-do-projeto>/
 ```
 
-Os arquivos e nomes efetivos em `imagens/` são a referência para a estrutura atual. Não remova pastas de imagens apenas por não aparecerem na lista ativa de projetos: elas podem ser materiais arquivados.
+- `index.html`: conteúdo, estilos e comportamento do site.
+- `imagens/certificados/`: certificados e reconhecimentos exibidos no Perfil.
+- `imagens/competencias/`: ícones SVG e documentação da arte das competências.
+- `imagens/ferramentas/`: ícones usados na categoria de ferramentas.
+- `imagens/formacao/`: imagens de apoio à formação.
+- `imagens/projetos/`: capas e imagens das galerias, separadas por projeto.
 
-## Formulário de contato
+Algumas pastas de projetos mantêm materiais arquivados que não aparecem nos cartões ativos. Consulte as referências em `index.html` antes de remover ou renomear imagens.
 
-O formulário envia mensagens para o endpoint Formspree configurado no HTML. O envio é assíncrono, apresenta estado de carregamento e retorno de sucesso ou erro; limpa os campos apenas após sucesso e inclui um campo honeypot contra spam.
+## Tecnologias
 
-Ao reutilizar o projeto, substitua e confira o endpoint, o e-mail, o telefone/WhatsApp e os links profissionais antes de publicar.
+- HTML5, CSS e JavaScript
+- Tailwind CSS via CDN
+- Font Awesome 6.4.0
+- Google Fonts: Inter e Hanken Grotesk
+- Formspree para o formulário de contato
+- GitHub Pages para hospedagem estática
